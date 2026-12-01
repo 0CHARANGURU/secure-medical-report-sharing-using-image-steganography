@@ -1,0 +1,64 @@
+.project-title {
+    color: #0f766e;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.service-card {
+    min-height: 130px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+}
+
+.service-card .card-title {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.service-card .badge {
+    padding: 8px 12px;
+    text-transform: capitalize;
+}
+
+.portal-navbar {
+    background-color: #0f766e;
+    min-height: 70px;
+}
+
+.portal-navbar .navbar-brand {
+    font-weight: 600;
+}
+
+.dashboard-card {
+    height: 100%;
+
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px
+        rgba(0, 0, 0, 0.07);
+
+    transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+}
+
+.dashboard-card svg {
+    color: #0f766e;
+}
+
+.dashboard-card h5 {
+    font-weight: 600;
+}
+
+.dashboard-card p {
+    margin-bottom: 0;
+}

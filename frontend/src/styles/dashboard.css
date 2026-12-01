@@ -1,0 +1,327 @@
+/* =====================================
+   ADMIN LAYOUT
+===================================== */
+
+.admin-layout {
+  min-height: 100vh;
+  background-color: #f4f7f9;
+}
+
+.admin-navbar {
+  background-color: #0f766e;
+  min-height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.admin-navbar .navbar-brand {
+  font-weight: 600;
+  font-size: 19px;
+}
+
+.admin-body {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+.admin-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.admin-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  min-height: calc(100vh - 70px);
+  background-color: #ffffff;
+  border-right: 1px solid #e5e7eb;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-open {
+  display: flex;
+}
+
+.sidebar-closed {
+  display: none;
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 25px 18px;
+
+  color: #0f766e;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-menu {
+  padding: 20px 12px;
+}
+
+.sidebar-label {
+  padding-left: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #94a3b8;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 13px 12px;
+  margin-bottom: 6px;
+
+  border-radius: 8px;
+
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition: background-color 0.2s;
+}
+
+.sidebar-link:hover {
+  background-color: #f0fdfa;
+  color: #0f766e;
+}
+
+.sidebar-link.active {
+  color: #0f766e;
+  background-color: #ccfbf1;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px;
+
+  color: #94a3b8;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* =====================================
+   PAGE HEADINGS
+===================================== */
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h2 {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.page-heading p {
+  margin-bottom: 0;
+}
+
+/* =====================================
+   CARDS
+===================================== */
+
+.admin-card {
+  border: none;
+  border-radius: 12px;
+
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card {
+  height: 100%;
+
+  border: none;
+  border-radius: 12px;
+
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-card .card-body {
+  padding: 24px;
+}
+
+.stat-card h2 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.stat-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 65px;
+  height: 65px;
+
+  background-color: #f1f5f9;
+  border-radius: 12px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.portal-button {
+  background-color: #0f766e !important;
+  border-color: #0f766e !important;
+
+  font-weight: 500;
+}
+
+.portal-button:hover {
+  background-color: #115e59 !important;
+  border-color: #115e59 !important;
+}
+
+/* =====================================
+   ACCOUNT FORMS
+===================================== */
+
+.form-section-heading {
+  color: #0f766e;
+  font-weight: 600;
+
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-card .form-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.admin-card .form-control,
+.admin-card .form-select {
+  padding: 10px 12px;
+}
+
+.admin-card .form-control:focus,
+.admin-card .form-select:focus {
+  border-color: #0f766e;
+
+  box-shadow: 0 0 0 0.15rem rgba(15, 118, 110, 0.15);
+}
+
+/* =====================================
+   ACCOUNT TABLE
+===================================== */
+
+.account-table {
+  font-size: 14px;
+}
+
+.account-table thead th {
+  background-color: #f1f5f9;
+
+  color: #475569;
+
+  padding: 15px 12px;
+
+  white-space: nowrap;
+}
+
+.account-table tbody td {
+  padding: 15px 12px;
+}
+
+.account-table tbody td:last-child {
+  white-space: nowrap;
+}
+
+/* =====================================
+   ACCOUNT DETAILS
+===================================== */
+
+.profile-avatar {
+  color: #0f766e;
+}
+
+.detail-field {
+  background-color: #f8fafc;
+  padding: 15px;
+  border-radius: 8px;
+
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 767px) {
+  .admin-content {
+    padding: 18px;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+
+    left: 0;
+    top: 70px;
+    bottom: 0;
+
+    width: 250px;
+
+    overflow-y: auto;
+
+    z-index: 1025;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+
+    position: fixed;
+
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-color: rgba(0, 0, 0, 0.4);
+
+    z-index: 1020;
+  }
+
+  .page-heading h2 {
+    font-size: 24px;
+  }
+
+  .stat-card .card-body {
+    padding: 18px;
+  }
+
+  .admin-navbar .navbar-brand {
+    font-size: 16px;
+  }
+}
