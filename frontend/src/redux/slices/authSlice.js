@@ -1,277 +1,312 @@
-import {
-    createSlice,
-    createAsyncThunk
-} from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 import {
-    loginAPI,
-    logoutAPI,
-    getMeAPI,
-    firstLoginAPI
+  loginAPI,
+  logoutAPI,
+  getMeAPI,
+  firstLoginAPI,
 } from "../../services/authService.js";
 
 // Initial state
 
 const initialState = {
-    user: null,
-    isAuthenticated: false,
-    initialized: false,
-    loading: false,
-    error: null
+  user: null,
+
+  isAuthenticated: false,
+
+  initialized: false,
+
+  loading: false,
+
+  error: null,
+
+  requestId: null,
 };
 
+// Common error handler
+
 const getErrorMessage = (error, fallback) => {
-    return error.response?.data?.message || fallback;
+  if (typeof error === "string") {
+    return error;
+  }
+
+  return error?.response?.data?.message || error?.message || fallback;
 };
 
 // Login
 
 export const loginUser = createAsyncThunk(
-    "auth/login",
+  "auth/login",
 
-    async (credentials, { rejectWithValue }) => {
+  async (credentials, { rejectWithValue }) => {
+    try {
+      const data = await loginAPI(credentials);
 
-        try {
-
-            const data = await loginAPI(credentials);
-
-            return data.user;
-
-        } catch (error) {
-
-            return rejectWithValue(
-                getErrorMessage(error, "Login failed")
-            );
-
-        }
-
+      return data.user;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Login failed"));
     }
+  },
 );
 
 // Check existing authentication
 
 export const checkAuth = createAsyncThunk(
-    "auth/checkAuth",
+  "auth/checkAuth",
 
-    async (_, { rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
+    try {
+      const data = await getMeAPI();
 
-        try {
-
-            const data = await getMeAPI();
-
-            return data.user;
-
-        } catch (error) {
-
-            return rejectWithValue(
-                getErrorMessage(error, "Session unavailable")
-            );
-
-        }
-
+      return data.user;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Session unavailable"));
     }
+  },
+
+  {
+    condition: (_, { getState }) => {
+      const auth = getState().auth;
+
+      return !auth.initialized && !auth.loading && !auth.requestId;
+    },
+  },
 );
 
 // Logout
 
 export const logoutUser = createAsyncThunk(
-    "auth/logout",
+  "auth/logout",
 
-    async (_, { rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
+    try {
+      await logoutAPI();
 
-        try {
+      return true;
+    } catch (error) {
+      // Expired session is already unauthenticated
 
-            await logoutAPI();
+      if (error?.response?.status === 401) {
+        return true;
+      }
 
-            return true;
-
-        } catch (error) {
-
-            // An expired session is already unauthenticated
-            if (error.response?.status === 401) {
-                return true;
-            }
-
-            return rejectWithValue(
-                getErrorMessage(error, "Logout failed")
-            );
-
-        }
-
+      return rejectWithValue(getErrorMessage(error, "Logout failed"));
     }
+  },
 );
 
 // Change initial password
 
 export const changeInitialPassword = createAsyncThunk(
-    "auth/firstLogin",
+  "auth/firstLogin",
 
-    async (passwords, { rejectWithValue }) => {
+  async (passwords, { rejectWithValue }) => {
+    try {
+      const data = await firstLoginAPI(passwords);
 
-        try {
-
-            const data = await firstLoginAPI(passwords);
-
-            return data.user;
-
-        } catch (error) {
-
-            return rejectWithValue(
-                getErrorMessage(
-                    error,
-                    "Password change failed"
-                )
-            );
-
-        }
-
+      return data.user;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Password change failed"));
     }
+  },
 );
+
+// Common authentication state handlers
+
+const startRequest = (state, action) => {
+  state.loading = true;
+
+  state.error = null;
+
+  state.requestId = action.meta.requestId;
+};
+
+const isCurrentRequest = (state, action) => {
+  return state.requestId === action.meta.requestId;
+};
+
+const clearSession = (state) => {
+  state.user = null;
+
+  state.isAuthenticated = false;
+
+  state.initialized = true;
+
+  state.loading = false;
+
+  state.error = null;
+
+  state.requestId = null;
+};
 
 // Authentication slice
 
 const authSlice = createSlice({
+  name: "auth",
 
-    name: "auth",
+  initialState,
 
-    initialState,
-
-    reducers: {
-
-        clearError: (state) => {
-            state.error = null;
-        },
-
-        clearAuth: (state) => {
-            state.user = null;
-            state.isAuthenticated = false;
-            state.initialized = true;
-            state.loading = false;
-            state.error = null;
-        }
-
+  reducers: {
+    clearError: (state) => {
+      state.error = null;
     },
 
-    extraReducers: (builder) => {
+    clearAuth: (state) => {
+      clearSession(state);
+    },
 
-        builder
+    updateAuthUser: (state, action) => {
+      if (state.user) {
+        state.user = {
+          ...state.user,
 
-            // LOGIN
+          ...action.payload,
+        };
+      }
+    },
+  },
 
-            .addCase(loginUser.pending, (state) => {
+  extraReducers: (builder) => {
+    builder
 
-                state.loading = true;
-                state.error = null;
+      // ==========================
+      // LOGIN
+      // ==========================
 
-            })
+      .addCase(loginUser.pending, startRequest)
 
-            .addCase(loginUser.fulfilled, (state, action) => {
+      .addCase(loginUser.fulfilled, (state, action) => {
+        if (!isCurrentRequest(state, action)) return;
 
-                state.loading = false;
-                state.user = action.payload;
-                state.isAuthenticated = true;
-                state.initialized = true;
+        state.loading = false;
 
-            })
+        state.user = action.payload;
 
-            .addCase(loginUser.rejected, (state, action) => {
+        state.isAuthenticated = Boolean(action.payload);
 
-                state.loading = false;
-                state.user = null;
-                state.isAuthenticated = false;
-                state.error = action.payload;
+        state.initialized = true;
 
-            })
+        state.error = null;
 
-            // CHECK AUTHENTICATION
+        state.requestId = null;
+      })
 
-            .addCase(checkAuth.pending, (state) => {
+      .addCase(loginUser.rejected, (state, action) => {
+        if (!isCurrentRequest(state, action)) return;
 
-                state.initialized = false;
+        clearSession(state);
 
-            })
+        if (!action.meta.aborted) {
+          state.error = action.payload || "Login failed";
+        }
+      })
 
-            .addCase(checkAuth.fulfilled, (state, action) => {
+      // ==========================
+      // CHECK AUTHENTICATION
+      // ==========================
 
-                state.user = action.payload;
-                state.isAuthenticated = true;
-                state.initialized = true;
+      .addCase(checkAuth.pending, (state, action) => {
+        state.initialized = false;
 
-            })
+        state.requestId = action.meta.requestId;
+      })
 
-            .addCase(checkAuth.rejected, (state) => {
+      .addCase(checkAuth.fulfilled, (state, action) => {
+        if (!isCurrentRequest(state, action)) return;
 
-                state.user = null;
-                state.isAuthenticated = false;
-                state.initialized = true;
+        state.user = action.payload;
 
-            })
+        state.isAuthenticated = Boolean(action.payload);
 
-            // LOGOUT
+        state.initialized = true;
 
-            .addCase(logoutUser.pending, (state) => {
+        state.loading = false;
 
-                state.loading = true;
-                state.error = null;
+        state.error = null;
 
-            })
+        state.requestId = null;
+      })
 
-            .addCase(logoutUser.fulfilled, (state) => {
+      .addCase(checkAuth.rejected, (state, action) => {
+        if (!isCurrentRequest(state, action)) return;
 
-                state.loading = false;
-                state.user = null;
-                state.isAuthenticated = false;
-                state.initialized = true;
+        if (action.meta.aborted) {
+          state.initialized = true;
+          state.requestId = null;
+          return;
+        }
 
-            })
+        clearSession(state);
+      })
 
-            .addCase(logoutUser.rejected, (state, action) => {
+      // ==========================
+      // LOGOUT
+      // ==========================
 
-                state.loading = false;
-                state.error = action.payload;
+      .addCase(logoutUser.pending, startRequest)
 
-            })
+      .addCase(logoutUser.fulfilled, (state, action) => {
+        if (!isCurrentRequest(state, action)) return;
 
-            // FIRST LOGIN PASSWORD CHANGE
+        clearSession(state);
+      })
 
-            .addCase(
-                changeInitialPassword.pending,
-                (state) => {
+      .addCase(logoutUser.rejected, (state, action) => {
+        if (!isCurrentRequest(state, action)) return;
 
-                    state.loading = true;
-                    state.error = null;
+        state.loading = false;
 
-                }
-            )
+        state.requestId = null;
 
-            .addCase(
-                changeInitialPassword.fulfilled,
-                (state, action) => {
+        if (!action.meta.aborted) {
+          state.error = action.payload || "Logout failed";
+        }
+      })
 
-                    state.loading = false;
-                    state.user = action.payload;
-                    state.isAuthenticated = true;
+      // ==========================
+      // FIRST LOGIN PASSWORD CHANGE
+      // ==========================
 
-                }
-            )
+      .addCase(changeInitialPassword.pending, startRequest)
 
-            .addCase(
-                changeInitialPassword.rejected,
-                (state, action) => {
+      .addCase(changeInitialPassword.fulfilled, (state, action) => {
+        if (!isCurrentRequest(state, action)) return;
 
-                    state.loading = false;
-                    state.error = action.payload;
+        state.loading = false;
 
-                }
-            );
+        state.user = action.payload;
 
-    }
+        state.isAuthenticated = Boolean(action.payload);
 
+        state.initialized = true;
+
+        state.error = null;
+
+        state.requestId = null;
+      })
+
+      .addCase(changeInitialPassword.rejected, (state, action) => {
+        if (!isCurrentRequest(state, action)) return;
+
+        state.loading = false;
+
+        state.requestId = null;
+
+        if (!action.meta.aborted) {
+          state.error = action.payload || "Password change failed";
+        }
+      });
+  },
 });
 
+// Export reducer actions
+
 export const {
-    clearError,
-    clearAuth
+  clearError,
+
+  clearAuth,
+
+  updateAuthUser,
 } = authSlice.actions;
 
 export default authSlice.reducer;

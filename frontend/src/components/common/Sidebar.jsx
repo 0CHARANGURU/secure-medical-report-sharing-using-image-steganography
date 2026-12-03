@@ -5,7 +5,8 @@ import {
     FaUserMd,
     FaUsers,
     FaUserPlus,
-    FaShieldAlt
+    FaShieldAlt,
+    FaUserCircle
 } from "react-icons/fa";
 
 const menuItems = [
@@ -38,6 +39,12 @@ const menuItems = [
         title: "Create Patient",
         path: "/admin/patients/create",
         icon: FaUserPlus
+    },
+
+    {
+        title: "My Profile",
+        path: "/profile",
+        icon: FaUserCircle
     }
 
 ];
@@ -83,23 +90,15 @@ function Sidebar({ isOpen, onNavigate }) {
                     return (
 
                         <NavLink
-
                             key={item.path}
-
                             to={item.path}
-
-                            end
-
+                            end={item.path !== "/profile"}
                             onClick={onNavigate}
-
                             className={({ isActive }) =>
                                 `sidebar-link ${
-                                    isActive
-                                        ? "active"
-                                        : ""
+                                    isActive ? "active" : ""
                                 }`
                             }
-
                         >
 
                             <Icon size={18} />
