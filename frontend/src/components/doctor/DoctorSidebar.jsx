@@ -1,0 +1,94 @@
+import { NavLink } from "react-router-dom";
+
+import {
+  LayoutDashboard,
+  Search,
+  Users,
+  Send,
+  ContactRound,
+  UserRound,
+  LockKeyhole,
+  LogOut,
+  Stethoscope,
+} from "lucide-react";
+
+const menuItems = [
+  {
+    label: "Dashboard",
+    path: "/doctor/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    label: "Search Patient",
+    path: "/doctor/search-patient",
+    icon: Search,
+  },
+  {
+    label: "My Patients",
+    path: "/doctor/my-patients",
+    icon: Users,
+  },
+  {
+    label: "Sent Requests",
+    path: "/doctor/sent-requests",
+    icon: Send,
+  },
+  {
+    label: "Doctor Directory",
+    path: "/doctor/directory",
+    icon: ContactRound,
+  },
+  {
+    label: "My Profile",
+    path: "/profile",
+    icon: UserRound,
+  },
+  {
+    label: "Change Password",
+    path: "/profile/change-password",
+    icon: LockKeyhole,
+  },
+];
+
+const DoctorSidebar = ({ onLogout, onNavigate }) => {
+  return (
+    <aside className="care-sidebar">
+      <div className="care-brand">
+        <Stethoscope size={30} />
+
+        <div>
+          <h2>Doctor Portal</h2>
+          <small>Medical Report Sharing</small>
+        </div>
+      </div>
+
+      <nav aria-label="Doctor navigation">
+        {menuItems.map((item) => {
+          const Icon = item.icon;
+
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end
+              onClick={onNavigate}
+              className={({ isActive }) =>
+                `care-nav-link ${isActive ? "active" : ""}`
+              }
+            >
+              <Icon size={20} />
+              <span>{item.label}</span>
+            </NavLink>
+          );
+        })}
+      </nav>
+
+      <button type="button" className="care-logout" onClick={onLogout}>
+        <LogOut size={20} />
+        Logout
+      </button>
+    </aside>
+  );
+};
+
+export default DoctorSidebar;

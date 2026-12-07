@@ -1,122 +1,174 @@
-import { Container, Navbar, Card, Row, Col, Button } from "react-bootstrap";
-
-import { useSelector, useDispatch } from "react-redux";
-
-import { Link, useNavigate } from "react-router-dom";
-
-import { toast } from "react-toastify";
+import { useEffect } from "react";
 
 import {
-  FaUsers,
-  FaFileMedical,
-  FaExchangeAlt,
-  FaSignOutAlt,
-} from "react-icons/fa";
+    useDispatch,
+    useSelector
+} from "react-redux";
 
-import { logoutUser } from "../../redux/slices/authSlice.js";
+import { Link } from "react-router-dom";
 
-function DoctorDashboard() {
-  const dispatch = useDispatch();
+import {
+    Users,
+    Send,
+    Search,
+    ContactRound,
+    ArrowRight
+} from "lucide-react";
 
-  const navigate = useNavigate();
+import {
+    fetchMyPatients,
+    fetchSentRequests
+} from "../../redux/slices/relationshipSlice.js";
 
-  const { user, loading } = useSelector((state) => state.auth);
+const DoctorDashboard = () => {
+    const dispatch = useDispatch();
 
-  const handleLogout = async () => {
-    try {
-      await dispatch(logoutUser()).unwrap();
+    const user = useSelector(
+        (state) => state.auth.user
+    );
 
-      toast.success("Logout successful");
+    const {
+        myPatients,
+        sentRequests
+    } = useSelector(
+        (state) => state.relationships
+    );
 
-      navigate("/login", { replace: true });
-    } catch (error) {
-      toast.error(typeof error === "string" ? error : "Logout failed");
-    }
-  };
+    useEffect(() => {
+        const patientsRequest = dispatch(
+            fetchMyPatients({
+                page: 1,
+                limit: 1
+            })
+        );
 
-  return (
-    <>
-      <Navbar className="portal-navbar" variant="dark">
-        <Container>
-          <Navbar.Brand>Doctor Portal</Navbar.Brand>
+        const pendingRequest = dispatch(
+            fetchSentRequests({
+                page: 1,
+                limit: 1,
+                status: "pending"
+            })
+        );
 
-          <Button
-            variant="outline-light"
-            onClick={handleLogout}
-            disabled={loading}
-          >
-            <FaSignOutAlt className="me-2" />
-            Logout
-          </Button>
-        </Container>
-        <Link to="/profile" className="btn btn-outline-primary">
-          My Profile
-        </Link>
-      </Navbar>
+        return () => {
+            patientsRequest.abort();
+            pendingRequest.abort();
+        };
 
-      <Container className="py-5">
-        <h2>Doctor Dashboard</h2>
+    }, [dispatch]);
 
-        <p className="text-muted">Welcome, Dr. {user.name}</p>
+    const displayCount = (list) => {
+        if (list.loading) return "...";
+        if (list.error) return "—";
 
-        <Card className="mb-4 shadow-sm">
-          <Card.Body>
-            <h5>Account Information</h5>
+        return list.pagination.total;
+    };
 
-            <p>
-              <strong>Doctor ID:</strong> {user.userId}
-            </p>
+    return (
+        <section className="care-page">
 
-            <p>
-              <strong>Email:</strong> {user.email}
-            </p>
+            <div className="care-page-header">
+                <div>
+                    <h1>
+                        Welcome, {user?.name || "Doctor"}
+                    </h1>
 
-            <p className="mb-0">
-              <strong>Role:</strong> {user.role}
-            </p>
-          </Card.Body>
-        </Card>
+                    <p>
+                        Manage your patients and care relationships.
+                    </p>
+                </div>
+            </div>
 
-        <Row className="g-3">
-          <Col md={4}>
-            <Card className="dashboard-card">
-              <Card.Body>
-                <FaUsers size={30} />
+            <div className="care-card-grid">
 
-                <h5 className="mt-3">My Patients</h5>
+                <Link
+                    className="care-stat-card"
+                    to="/doctor/my-patients"
+                >
+                    <div className="care-avatar">
+                        <Users size={25} />
+                    </div>
 
-                <p className="text-muted">Available in Phase 5</p>
-              </Card.Body>
-            </Card>
-          </Col>
+                    <div>
+                        <p>Associated Patients</p>
 
-          <Col md={4}>
-            <Card className="dashboard-card">
-              <Card.Body>
-                <FaFileMedical size={30} />
+                        <h2>
+                            {displayCount(myPatients)}
+                        </h2>
+                    </div>
 
-                <h5 className="mt-3">Upload Reports</h5>
+                    <ArrowRight size={20} />
+                </Link>
 
-                <p className="text-muted">Available in Phase 7</p>
-              </Card.Body>
-            </Card>
-          </Col>
+                <Link
+                    className="care-stat-card"
+                    to="/doctor/sent-requests"
+                >
+                    <div className="care-avatar">
+                        <Send size={25} />
+                    </div>
 
-          <Col md={4}>
-            <Card className="dashboard-card">
-              <Card.Body>
-                <FaExchangeAlt size={30} />
+                    <div>
+                        <p>Pending Requests</p>
 
-                <h5 className="mt-3">Request Reports</h5>
+                        <h2>
+                            {displayCount(sentRequests)}
+                        </h2>
+                    </div>
 
-                <p className="text-muted">Available in Phase 8</p>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-      </Container>
-    </>
-  );
-}
+                    <ArrowRight size={20} />
+                </Link>
+
+            </div>
+
+            {(myPatients.error || sentRequests.error) && (
+                <div className="care-alert care-alert-error">
+                    Some dashboard statistics could not be loaded.
+                </div>
+            )}
+
+            <h2 className="care-section-title">
+                Quick Actions
+            </h2>
+
+            <div className="care-card-grid">
+
+                <Link
+                    className="care-stat-card"
+                    to="/doctor/search-patient"
+                >
+                    <div className="care-avatar">
+                        <Search size={25} />
+                    </div>
+
+                    <div>
+                        <h3>Search Patient</h3>
+                        <p>Establish a new relationship</p>
+                    </div>
+
+                    <ArrowRight size={20} />
+                </Link>
+
+                <Link
+                    className="care-stat-card"
+                    to="/doctor/directory"
+                >
+                    <div className="care-avatar">
+                        <ContactRound size={25} />
+                    </div>
+
+                    <div>
+                        <h3>Doctor Directory</h3>
+                        <p>Browse registered doctors</p>
+                    </div>
+
+                    <ArrowRight size={20} />
+                </Link>
+
+            </div>
+
+        </section>
+    );
+};
 
 export default DoctorDashboard;

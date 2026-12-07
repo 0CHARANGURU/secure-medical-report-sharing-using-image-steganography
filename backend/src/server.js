@@ -1,10 +1,18 @@
 import app from "./app.js";
 import connectDB from "./config/db.js";
 import { env } from "./config/env.js";
+// Phase 5
+import DoctorPatient from "./models/DoctorPatient.js";
 
 const startServer = async () => {
     try {
         await connectDB();
+        await DoctorPatient.createIndexes();
+
+        console.log(
+            "DoctorPatient indexes initialized"
+        );
+
 
         app.listen(env.PORT, () => {
             console.log(

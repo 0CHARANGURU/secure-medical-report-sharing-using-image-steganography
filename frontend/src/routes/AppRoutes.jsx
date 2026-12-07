@@ -68,6 +68,23 @@ import Unauthorized from "../pages/errors/Unauthorized.jsx";
 
 import NotFound from "../pages/errors/NotFound.jsx";
 
+// Phase 5 - Layouts
+import DoctorLayout from "../layouts/DoctorLayout.jsx";
+import PatientLayout from "../layouts/PatientLayout.jsx";
+
+// Phase 5 - Doctor Pages
+import SearchPatient from "../pages/doctor/SearchPatient.jsx";
+import MyPatients from "../pages/doctor/MyPatients.jsx";
+import SentRequests from "../pages/doctor/SentRequests.jsx";
+import DoctorDirectory from "../pages/doctor/DoctorDirectory.jsx";
+
+// Phase 5 - Patient Pages
+import RelationshipRequests from "../pages/patient/RelationshipRequests.jsx";
+import MyDoctors from "../pages/patient/MyDoctors.jsx";
+
+// Logout Hook
+import usePortalLogout from "../hooks/usePortalLogout.js";
+
 // ==========================
 // ROUTE PROTECTION
 // ==========================
@@ -79,6 +96,7 @@ import PublicRoute from "./PublicRoute.jsx";
 import RoleRoute from "./RoleRoute.jsx";
 
 function AppRoutes() {
+  const handleLogout = usePortalLogout();
   return (
     <Routes>
       {/* Default Route */}
@@ -165,16 +183,63 @@ function AppRoutes() {
         {/* DOCTOR MODULE */}
         {/* ========================== */}
 
+        {/* ========================================
+    DOCTOR ROUTES - PHASE 5
+======================================== */}
+
         <Route element={<RoleRoute allowedRoles={["doctor"]} />}>
-          <Route path="/doctor/dashboard" element={<DoctorDashboard />} />
+          <Route
+            path="/doctor"
+            element={<DoctorLayout onLogout={handleLogout} />}
+          >
+            {/* Default Doctor Route */}
+            <Route index element={<Navigate to="dashboard" replace />} />
+
+            {/* Doctor Dashboard */}
+            <Route path="dashboard" element={<DoctorDashboard />} />
+
+            {/* Search Patient */}
+            <Route path="search-patient" element={<SearchPatient />} />
+
+            {/* My Patients */}
+            <Route path="my-patients" element={<MyPatients />} />
+
+            {/* Sent Requests */}
+            <Route path="sent-requests" element={<SentRequests />} />
+
+            {/* Doctor Directory */}
+            <Route path="directory" element={<DoctorDirectory />} />
+          </Route>
         </Route>
 
         {/* ========================== */}
         {/* PATIENT MODULE */}
         {/* ========================== */}
 
+        {/* ========================================
+    PATIENT ROUTES - PHASE 5
+======================================== */}
+
         <Route element={<RoleRoute allowedRoles={["patient"]} />}>
-          <Route path="/patient/dashboard" element={<PatientDashboard />} />
+          <Route
+            path="/patient"
+            element={<PatientLayout onLogout={handleLogout} />}
+          >
+            {/* Default Patient Route */}
+            <Route index element={<Navigate to="dashboard" replace />} />
+
+            {/* Patient Dashboard */}
+            <Route path="dashboard" element={<PatientDashboard />} />
+
+            {/* Relationship Requests */}
+            <Route
+              path="relationship-requests"
+              element={<RelationshipRequests />}
+            />
+
+            {/* My Doctors */}
+            <Route path="my-doctors" element={<MyDoctors />} />
+          </Route>
         </Route>
       </Route>
 

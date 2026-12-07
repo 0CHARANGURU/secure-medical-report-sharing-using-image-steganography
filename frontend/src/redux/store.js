@@ -8,11 +8,16 @@ import userReducer from "./slices/userSlice.js";
 
 import api from "../services/api.js";
 
+import relationshipReducer from "./slices/relationshipSlice.js";
+import directoryReducer from "./slices/directorySlice.js";
+
 const store = configureStore({
 
     reducer: {
         auth: authReducer,
-        users: userReducer
+        users: userReducer,
+        relationships: relationshipReducer,
+        directory: directoryReducer,
     },
 
     devTools: import.meta.env.DEV

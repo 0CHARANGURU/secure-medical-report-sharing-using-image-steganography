@@ -1,0 +1,824 @@
+/* ========================================
+   1. PORTAL VARIABLES AND LAYOUT
+======================================== */
+
+.care-layout {
+    --care-primary: #0f766e;
+    --care-primary-hover: #115e59;
+    --care-sidebar: #0f172a;
+    --care-background: #f1f5f9;
+    --care-text: #1e293b;
+    --care-muted: #64748b;
+    --care-border: #e2e8f0;
+
+    display: flex;
+    min-height: 100vh;
+    background: var(--care-background);
+    color: var(--care-text);
+}
+
+.care-layout *,
+.care-layout *::before,
+.care-layout *::after {
+    box-sizing: border-box;
+}
+
+.care-sidebar-wrapper {
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.care-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.care-content {
+    padding: 28px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   2. SIDEBAR
+======================================== */
+
+.care-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 260px;
+    padding: 24px 16px;
+
+    background: var(--care-sidebar);
+    color: #ffffff;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.care-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px 6px 24px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid #334155;
+}
+
+.care-brand > svg {
+    color: #5eead4;
+    flex-shrink: 0;
+}
+
+.care-brand h2 {
+    font-size: 19px;
+    margin: 0 0 4px;
+    color: #ffffff;
+}
+
+.care-brand small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.care-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+
+.care-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 12px;
+
+    color: #cbd5e1;
+    text-decoration: none;
+
+    font-size: 14px;
+    border-radius: 8px;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.care-nav-link:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.care-nav-link.active {
+    background: var(--care-primary);
+    color: #ffffff;
+}
+
+.care-nav-link svg {
+    flex-shrink: 0;
+}
+
+.care-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 24px;
+    padding: 13px 12px;
+
+    background: transparent;
+    color: #fca5a5;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    text-align: left;
+    font-size: 14px;
+}
+
+.care-logout:hover {
+    background: #7f1d1d;
+    color: #ffffff;
+}
+
+/* ========================================
+   3. TOPBAR
+======================================== */
+
+.care-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 72px;
+    padding: 16px 28px;
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--care-border);
+}
+
+.care-topbar-title,
+.care-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.care-topbar h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.care-account {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.care-account svg {
+    color: var(--care-primary);
+}
+
+.care-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--care-text);
+}
+
+.care-overlay {
+    display: none;
+}
+
+/* ========================================
+   4. PAGE STRUCTURE
+======================================== */
+
+.care-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.care-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.care-page-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.care-page-header p {
+    margin: 0;
+    color: var(--care-muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.care-section-title {
+    font-size: 20px;
+    margin: 10px 0 0;
+}
+
+/* ========================================
+   5. CARDS
+======================================== */
+
+.care-card-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+
+    gap: 20px;
+}
+
+.care-card-grid > div {
+    min-width: 0;
+}
+
+.care-card {
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid var(--care-border);
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.care-card h3 {
+    font-size: 17px;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.care-card p {
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+.care-person-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.care-person-info {
+    flex: 1;
+    min-width: 100px;
+    overflow-wrap: anywhere;
+}
+
+.care-person-info p {
+    font-size: 13px;
+    color: var(--care-muted);
+    margin: 0;
+}
+
+.care-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #ccfbf1;
+    color: var(--care-primary);
+}
+
+.care-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 18px;
+    margin-top: 18px;
+    border-top: 1px solid var(--care-border);
+}
+
+/* ========================================
+   6. FORMS
+======================================== */
+
+.care-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.care-person-header + .care-form {
+    margin-top: 24px;
+}
+
+.care-form label,
+.care-filter-bar label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--care-text);
+}
+
+.care-form input,
+.care-form textarea,
+.care-filter-bar select {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    background: #ffffff;
+    color: var(--care-text);
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.care-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.care-form input:focus,
+.care-form textarea:focus,
+.care-filter-bar select:focus {
+    outline: 2px solid #99f6e4;
+    border-color: var(--care-primary);
+}
+
+.care-search-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.care-search-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ========================================
+   7. BUTTONS
+======================================== */
+
+.care-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+.care-btn-primary {
+    background: var(--care-primary);
+    color: #ffffff;
+}
+
+.care-btn-primary:hover:not(:disabled) {
+    background: var(--care-primary-hover);
+}
+
+.care-btn-outline {
+    background: #ffffff;
+    color: var(--care-text);
+    border-color: #cbd5e1;
+}
+
+.care-btn-outline:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.care-btn-danger-outline {
+    background: #ffffff;
+    color: #b91c1c;
+    border-color: #dc2626;
+}
+
+.care-btn-danger-outline:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+.care-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.care-layout button:focus-visible,
+.care-layout a:focus-visible {
+    outline: 3px solid #2dd4bf;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   8. RELATIONSHIP STATUS
+======================================== */
+
+.relationship-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 11px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.status-approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-revoked {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.status-none {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* ========================================
+   9. RELATIONSHIP DETAILS
+======================================== */
+
+.care-reason {
+    margin-top: 18px;
+    padding: 13px;
+
+    border-radius: 8px;
+    background: #f8fafc;
+
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.care-reason strong {
+    font-size: 13px;
+}
+
+.care-reason p {
+    color: #475569;
+    white-space: pre-wrap;
+}
+
+.care-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.care-details > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.care-details span {
+    color: var(--care-muted);
+}
+
+.care-details strong {
+    font-weight: 500;
+    text-align: right;
+}
+
+.care-directory-details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    margin-top: 20px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--care-border);
+}
+
+.care-directory-details > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #475569;
+    font-size: 14px;
+}
+
+.care-directory-details svg {
+    color: var(--care-primary);
+    flex-shrink: 0;
+}
+
+/* ========================================
+   10. DASHBOARD STATISTICS
+======================================== */
+
+.care-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 22px;
+
+    background: #ffffff;
+    color: var(--care-text);
+
+    border: 1px solid var(--care-border);
+    border-radius: 12px;
+
+    text-decoration: none;
+    transition: box-shadow 0.2s;
+}
+
+.care-stat-card:hover {
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.07);
+}
+
+.care-stat-card > div:nth-child(2) {
+    flex: 1;
+}
+
+.care-stat-card > svg {
+    flex-shrink: 0;
+    color: var(--care-muted);
+}
+
+.care-stat-card h2 {
+    margin: 8px 0 0;
+    font-size: 30px;
+}
+
+.care-stat-card h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.care-stat-card p {
+    font-size: 13px;
+    color: var(--care-muted);
+    margin: 0;
+}
+
+/* ========================================
+   11. FILTERS AND PAGINATION
+======================================== */
+
+.care-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    background: #ffffff;
+    padding: 15px;
+
+    border: 1px solid var(--care-border);
+    border-radius: 10px;
+}
+
+.care-filter-bar select {
+    width: auto;
+    min-width: 160px;
+}
+
+.care-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    padding: 15px 0;
+
+    font-size: 13px;
+    color: var(--care-muted);
+}
+
+.care-pagination-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ========================================
+   12. ALERTS AND EMPTY STATES
+======================================== */
+
+.care-alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.care-card > .care-alert {
+    margin-top: 20px;
+}
+
+.care-alert-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.care-alert-warning {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.care-alert-success {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.care-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 190px;
+    padding: 30px;
+
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+
+    color: var(--care-muted);
+    text-align: center;
+}
+
+.care-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.care-muted {
+    color: var(--care-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.care-spinner {
+    animation: care-spin 1s linear infinite;
+}
+
+@keyframes care-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   13. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+    .care-sidebar-wrapper {
+        width: 0;
+    }
+
+    .care-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .care-sidebar-wrapper.open .care-sidebar {
+        transform: translateX(0);
+    }
+
+    .care-menu-toggle {
+        display: inline-flex;
+    }
+
+    .care-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        border: none;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 99;
+    }
+}
+
+@media (max-width: 600px) {
+    .care-content {
+        padding: 16px;
+    }
+
+    .care-topbar {
+        padding: 14px 16px;
+    }
+
+    .care-topbar h3 {
+        font-size: 16px;
+    }
+
+    .care-account {
+        font-size: 12px;
+    }
+
+    .care-account span {
+        max-width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .care-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .care-page-header h1 {
+        font-size: 23px;
+    }
+
+    .care-card {
+        padding: 16px;
+    }
+
+    .care-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .care-search-row {
+        flex-direction: column;
+    }
+
+    .care-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .care-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .care-card-actions .care-btn {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .care-layout *,
+    .care-layout *::before,
+    .care-layout *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

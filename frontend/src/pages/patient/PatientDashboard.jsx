@@ -1,122 +1,164 @@
-import { Container, Navbar, Card, Row, Col, Button } from "react-bootstrap";
-
-import { useSelector, useDispatch } from "react-redux";
-
-import { Link, useNavigate } from "react-router-dom";
-
-import { toast } from "react-toastify";
+import { useEffect } from "react";
 
 import {
-  FaFileMedical,
-  FaShieldAlt,
-  FaHistory,
-  FaSignOutAlt,
-} from "react-icons/fa";
+    useDispatch,
+    useSelector
+} from "react-redux";
 
-import { logoutUser } from "../../redux/slices/authSlice.js";
+import { Link } from "react-router-dom";
 
-function PatientDashboard() {
-  const dispatch = useDispatch();
+import {
+    Users,
+    UserRoundPlus,
+    ArrowRight,
+    ShieldCheck
+} from "lucide-react";
 
-  const navigate = useNavigate();
+import {
+    fetchMyDoctors,
+    fetchReceivedRequests
+} from "../../redux/slices/relationshipSlice.js";
 
-  const { user, loading } = useSelector((state) => state.auth);
+const PatientDashboard = () => {
+    const dispatch = useDispatch();
 
-  const handleLogout = async () => {
-    try {
-      await dispatch(logoutUser()).unwrap();
+    const user = useSelector(
+        (state) => state.auth.user
+    );
 
-      toast.success("Logout successful");
+    const {
+        myDoctors,
+        receivedRequests
+    } = useSelector(
+        (state) => state.relationships
+    );
 
-      navigate("/login", { replace: true });
-    } catch (error) {
-      toast.error(typeof error === "string" ? error : "Logout failed");
-    }
-  };
+    useEffect(() => {
+        const doctorsRequest = dispatch(
+            fetchMyDoctors({
+                page: 1,
+                limit: 1
+            })
+        );
 
-  return (
-    <>
-      <Navbar className="portal-navbar" variant="dark">
-        <Container>
-          <Navbar.Brand>Patient Portal</Navbar.Brand>
+        const pendingRequest = dispatch(
+            fetchReceivedRequests({
+                page: 1,
+                limit: 1,
+                status: "pending"
+            })
+        );
 
-          <Button
-            variant="outline-light"
-            onClick={handleLogout}
-            disabled={loading}
-          >
-            <FaSignOutAlt className="me-2" />
-            Logout
-          </Button>
-        </Container>
-        <Link to="/profile" className="btn btn-outline-primary">
-          My Profile
-        </Link>
-      </Navbar>
+        return () => {
+            doctorsRequest.abort();
+            pendingRequest.abort();
+        };
 
-      <Container className="py-5">
-        <h2>Patient Dashboard</h2>
+    }, [dispatch]);
 
-        <p className="text-muted">Welcome, {user.name}</p>
+    const displayCount = (list) => {
+        if (list.loading) return "...";
+        if (list.error) return "—";
 
-        <Card className="mb-4 shadow-sm">
-          <Card.Body>
-            <h5>Account Information</h5>
+        return list.pagination.total;
+    };
 
-            <p>
-              <strong>Patient ID:</strong> {user.userId}
-            </p>
+    return (
+        <section className="care-page">
 
-            <p>
-              <strong>Email:</strong> {user.email}
-            </p>
+            <div className="care-page-header">
+                <div>
 
-            <p className="mb-0">
-              <strong>Role:</strong> {user.role}
-            </p>
-          </Card.Body>
-        </Card>
+                    <h1>
+                        Welcome, {user?.name || "Patient"}
+                    </h1>
 
-        <Row className="g-3">
-          <Col md={4}>
-            <Card className="dashboard-card">
-              <Card.Body>
-                <FaFileMedical size={30} />
+                    <p>
+                        Manage your doctor relationships
+                        and incoming requests.
+                    </p>
 
-                <h5 className="mt-3">My Medical Reports</h5>
+                </div>
+            </div>
 
-                <p className="text-muted">Available in Phase 7</p>
-              </Card.Body>
-            </Card>
-          </Col>
+            <div className="care-card-grid">
 
-          <Col md={4}>
-            <Card className="dashboard-card">
-              <Card.Body>
-                <FaShieldAlt size={30} />
+                <Link
+                    className="care-stat-card"
+                    to="/patient/my-doctors"
+                >
+                    <div className="care-avatar">
+                        <Users size={25} />
+                    </div>
 
-                <h5 className="mt-3">Consent Requests</h5>
+                    <div>
+                        <p>Associated Doctors</p>
 
-                <p className="text-muted">Available in Phase 9</p>
-              </Card.Body>
-            </Card>
-          </Col>
+                        <h2>
+                            {displayCount(myDoctors)}
+                        </h2>
+                    </div>
 
-          <Col md={4}>
-            <Card className="dashboard-card">
-              <Card.Body>
-                <FaHistory size={30} />
+                    <ArrowRight size={20} />
+                </Link>
 
-                <h5 className="mt-3">Access History</h5>
+                <Link
+                    className="care-stat-card"
+                    to="/patient/relationship-requests"
+                >
+                    <div className="care-avatar">
+                        <UserRoundPlus size={25} />
+                    </div>
 
-                <p className="text-muted">Available in Phase 12</p>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
-      </Container>
-    </>
-  );
-}
+                    <div>
+                        <p>Pending Requests</p>
+
+                        <h2>
+                            {displayCount(receivedRequests)}
+                        </h2>
+                    </div>
+
+                    <ArrowRight size={20} />
+                </Link>
+
+            </div>
+
+            {(myDoctors.error || receivedRequests.error) && (
+                <div className="care-alert care-alert-error">
+                    Some dashboard statistics could not be loaded.
+                </div>
+            )}
+
+            <article className="care-card">
+
+                <div className="care-person-header">
+
+                    <div className="care-avatar">
+                        <ShieldCheck size={26} />
+                    </div>
+
+                    <div>
+                        <h3>Your Privacy and Consent</h3>
+
+                        <p>
+                            You control which doctors are
+                            associated with your account.
+                        </p>
+                    </div>
+
+                </div>
+
+                <p className="care-muted">
+                    Approving a doctor relationship does not
+                    automatically authorize medical report sharing.
+                    You can revoke an existing care relationship
+                    from the My Doctors page.
+                </p>
+
+            </article>
+
+        </section>
+    );
+};
 
 export default PatientDashboard;

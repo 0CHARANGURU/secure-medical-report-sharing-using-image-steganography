@@ -8,6 +8,8 @@ import { checkAuth } from "./redux/slices/authSlice.js";
 
 import AppRoutes from "./routes/AppRoutes.jsx";
 
+
+
 import "./styles/App.css";
 
 function App() {

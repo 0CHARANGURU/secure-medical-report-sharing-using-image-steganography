@@ -14,6 +14,10 @@ import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 
+// Phase 5 Routes
+import relationshipRoutes from "./routes/relationshipRoute.js";
+import directoryRoutes from "./routes/directoryRoute.js";
+
 // Utilities
 import ApiError from "./utils/ApiError.js";
 
@@ -33,10 +37,10 @@ app.use(helmet());
 // ================================
 
 app.use(
-  cors({
-    origin: env.CLIENT_URL,
-    credentials: true,
-  }),
+    cors({
+        origin: env.CLIENT_URL,
+        credentials: true,
+    }),
 );
 
 // ================================
@@ -46,10 +50,10 @@ app.use(
 app.use(express.json({ limit: "100kb" }));
 
 app.use(
-  express.urlencoded({
-    extended: true,
-    limit: "100kb",
-  }),
+    express.urlencoded({
+        extended: true,
+        limit: "100kb",
+    }),
 );
 
 app.use(cookieParser());
@@ -59,17 +63,26 @@ app.use(cookieParser());
 // ================================
 
 app.use("/api", (req, res, next) => {
-  const safeMethods = ["GET", "HEAD", "OPTIONS"];
+    const safeMethods = [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+    ];
 
-  if (safeMethods.includes(req.method)) {
-    return next();
-  }
+    if (safeMethods.includes(req.method)) {
+        return next();
+    }
 
-  if (req.get("origin") !== env.CLIENT_URL) {
-    return next(new ApiError(403, "Untrusted request origin"));
-  }
+    if (req.get("origin") !== env.CLIENT_URL) {
+        return next(
+            new ApiError(
+                403,
+                "Untrusted request origin"
+            )
+        );
+    }
 
-  next();
+    next();
 });
 
 // ================================
@@ -77,10 +90,10 @@ app.use("/api", (req, res, next) => {
 // ================================
 
 app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Medical Report Sharing Backend Running",
-  });
+    res.status(200).json({
+        success: true,
+        message: "Medical Report Sharing Backend Running",
+    });
 });
 
 // ================================
@@ -88,14 +101,19 @@ app.get("/", (req, res) => {
 // ================================
 
 app.get("/api/health", (req, res) => {
-  const databaseConnected = mongoose.connection.readyState === 1;
+    const databaseConnected =
+        mongoose.connection.readyState === 1;
 
-  res.status(databaseConnected ? 200 : 503).json({
-    success: databaseConnected,
-    service: "Node.js Backend",
-    status: "running",
-    database: databaseConnected ? "connected" : "disconnected",
-  });
+    res.status(
+        databaseConnected ? 200 : 503
+    ).json({
+        success: databaseConnected,
+        service: "Node.js Backend",
+        status: "running",
+        database: databaseConnected
+            ? "connected"
+            : "disconnected",
+    });
 });
 
 // ================================
@@ -103,22 +121,26 @@ app.get("/api/health", (req, res) => {
 // ================================
 
 app.get("/api/health/python", async (req, res) => {
-  try {
-    const response = await axios.get(`${env.STEGO_API_URL}/health`, {
-      timeout: 5000,
-    });
+    try {
+        const response = await axios.get(
+            `${env.STEGO_API_URL}/health`,
+            {
+                timeout: 5000,
+            }
+        );
 
-    res.status(200).json({
-      success: true,
-      message: "Python service connected",
-      data: response.data,
-    });
-  } catch (error) {
-    res.status(503).json({
-      success: false,
-      message: "Python service unavailable",
-    });
-  }
+        res.status(200).json({
+            success: true,
+            message: "Python service connected",
+            data: response.data,
+        });
+
+    } catch (error) {
+        res.status(503).json({
+            success: false,
+            message: "Python service unavailable",
+        });
+    }
 });
 
 // ================================
@@ -126,22 +148,27 @@ app.get("/api/health/python", async (req, res) => {
 // ================================
 
 if (env.NODE_ENV === "development") {
-  app.get("/api/health/cloudinary", async (req, res) => {
-    try {
-      const response = await cloudinary.api.ping();
+    app.get(
+        "/api/health/cloudinary",
+        async (req, res) => {
+            try {
+                const response =
+                    await cloudinary.api.ping();
 
-      res.status(200).json({
-        success: true,
-        message: "Cloudinary connected",
-        data: response,
-      });
-    } catch (error) {
-      res.status(503).json({
-        success: false,
-        message: "Cloudinary connection failed",
-      });
-    }
-  });
+                res.status(200).json({
+                    success: true,
+                    message: "Cloudinary connected",
+                    data: response,
+                });
+
+            } catch (error) {
+                res.status(503).json({
+                    success: false,
+                    message: "Cloudinary connection failed",
+                });
+            }
+        }
+    );
 }
 
 // ================================
@@ -151,9 +178,20 @@ if (env.NODE_ENV === "development") {
 // Phase 2 - Authentication
 app.use("/api/auth", authRoutes);
 
-// Future phases:
+// Phase 3 - Admin Management
 app.use("/api/admin", adminRoutes);
+
+// Phase 4 - User Profile Management
 app.use("/api/users", userRoutes);
+
+// Phase 5 - Doctor-Patient Relationship
+app.use("/api/relationships", relationshipRoutes);
+
+// Phase 5 - Patient and Doctor Directory
+app.use("/api/directory", directoryRoutes);
+
+// Future Phases
+
 // app.use("/api/doctors", doctorRoutes);
 // app.use("/api/patients", patientRoutes);
 // app.use("/api/reports", reportRoutes);
@@ -168,7 +206,12 @@ app.use("/api/users", userRoutes);
 // ================================
 
 app.use((req, res, next) => {
-  next(new ApiError(404, "Route not found"));
+    next(
+        new ApiError(
+            404,
+            "Route not found"
+        )
+    );
 });
 
 // ================================
