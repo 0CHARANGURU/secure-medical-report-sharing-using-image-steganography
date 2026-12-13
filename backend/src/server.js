@@ -3,30 +3,28 @@ import connectDB from "./config/db.js";
 import { env } from "./config/env.js";
 // Phase 5
 import DoctorPatient from "./models/DoctorPatient.js";
+import MedicalReport from "./models/MedicalReport.js";
+
+
 
 const startServer = async () => {
-    try {
-        await connectDB();
-        await DoctorPatient.createIndexes();
+  try {
+    await connectDB();
+    await DoctorPatient.createIndexes();
 
-        console.log(
-            "DoctorPatient indexes initialized"
-        );
+    console.log("DoctorPatient indexes initialized");
 
+    app.listen(env.PORT, () => {
+      console.log(`Server running at http://localhost:${env.PORT}`);
+    });
+    await MedicalReport.init();
 
-        app.listen(env.PORT, () => {
-            console.log(
-                `Server running at http://localhost:${env.PORT}`
-            );
-        });
+    console.log("MedicalReport model initialized");
+  } catch (error) {
+    console.error(`Server startup failed: ${error.message}`);
 
-    } catch (error) {
-        console.error(
-            `Server startup failed: ${error.message}`
-        );
-
-        process.exit(1);
-    }
+    process.exit(1);
+  }
 };
 
 startServer();

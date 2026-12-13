@@ -1,3 +1,4 @@
+
 import axios from "axios";
 
 const api = axios.create({
@@ -12,8 +13,20 @@ const api = axios.create({
   },
 });
 
-// Response interceptor
+// Request interceptor
+api.interceptors.request.use(
+  (config) => {
+    if (config.data instanceof FormData) {
+      config.headers.delete("Content-Type");
+    }
 
+    return config;
+  },
+
+  (error) => Promise.reject(error),
+);
+
+// Response interceptor
 api.interceptors.response.use(
   (response) => {
     return response;

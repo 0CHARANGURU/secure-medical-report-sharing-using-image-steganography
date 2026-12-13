@@ -1,0 +1,498 @@
+
+/* ==========================================
+   PHASE 7 - MEDICAL REPORT MODULE
+========================================== */
+
+.report-page {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+}
+
+.report-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.report-page-header h2 {
+  font-size: 26px;
+  font-weight: 650;
+  color: #17323b;
+  margin-bottom: 8px;
+}
+
+.report-card {
+  border: 1px solid #e3e9ed;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.report-primary-button {
+  background-color: #008080;
+  border-color: #008080;
+  color: #ffffff;
+}
+
+.report-primary-button:hover,
+.report-primary-button:focus {
+  background-color: #006b6b;
+  border-color: #006b6b;
+  color: #ffffff;
+}
+
+.report-primary-button:disabled {
+  background-color: #008080;
+  border-color: #008080;
+  opacity: 0.6;
+}
+
+/* ==========================================
+   UPLOAD FORM
+========================================== */
+
+.report-file-input {
+  min-height: 155px;
+  height: calc(100% - 16px);
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1px dashed #b6c8ce;
+  border-radius: 10px;
+  background: #f8fbfc;
+}
+
+.report-cover-preview {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  margin-top: 16px;
+  border-radius: 8px;
+}
+
+.report-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   REPORT LIST
+========================================== */
+
+.report-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.report-toolbar .form-select {
+  min-width: 240px;
+}
+
+.report-table {
+  font-size: 14px;
+}
+
+.report-table thead th {
+  white-space: nowrap;
+  padding: 14px 12px;
+  background-color: #f5f8fa;
+  color: #475569;
+  font-weight: 600;
+}
+
+.report-table tbody td {
+  padding: 16px 12px;
+  overflow-wrap: anywhere;
+}
+
+.report-table td:first-child {
+  min-width: 180px;
+}
+
+.report-reference {
+  font-size: 13px;
+  max-width: 200px;
+  overflow-wrap: anywhere;
+}
+
+.report-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+}
+
+.report-pagination > div {
+  flex-wrap: wrap;
+}
+
+.report-card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   REPORT DETAILS
+========================================== */
+
+.report-detail-field {
+  height: 100%;
+  padding: 16px;
+  border: 1px solid #e5eaee;
+  border-radius: 8px;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.report-detail-field small {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.report-file-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #e4f3f3;
+  color: #008080;
+}
+
+/* ==========================================
+   REPORT VIEWER
+========================================== */
+
+.report-pdf-frame {
+  display: block;
+  width: 100%;
+  height: 65vh;
+  min-height: 400px;
+  border: 1px solid #dce3e7;
+  border-radius: 8px;
+  background: #f5f5f5;
+}
+
+.report-text-viewer {
+  min-height: 300px;
+  max-height: 65vh;
+  overflow: auto;
+  padding: 24px;
+  margin: 0;
+  border: 1px solid #dce3e7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   LOADING AND EMPTY STATES
+========================================== */
+
+.report-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  gap: 16px;
+  color: #64748b;
+  text-align: center;
+}
+
+.report-empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 260px;
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  gap: 12px;
+}
+
+.report-empty-state h5 {
+  color: #334155;
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+  .report-page {
+    padding: 12px;
+  }
+
+  .report-page-header h2 {
+    font-size: 22px;
+  }
+
+  .report-toolbar {
+    align-items: stretch;
+  }
+
+  .report-toolbar .form-group {
+    width: 100%;
+  }
+
+  .report-toolbar .form-select {
+    min-width: 0;
+  }
+
+  .report-pdf-frame {
+    height: 70vh;
+    min-height: 250px;
+  }
+
+  .report-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .report-text-viewer {
+    padding: 12px;
+  }
+}
+
+/* ==========================================
+   REACT PDF MEDICAL REPORT VIEWER
+========================================== */
+
+.pdf-viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #dce3e7;
+}
+
+.pdf-page-counter {
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.pdf-document-container {
+  width: 100%;
+  height: 65vh;
+  min-height: 300px;
+  padding: 24px;
+  overflow: auto;
+  background: #e2e8f0;
+}
+
+.pdf-document-container .react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  min-width: 100%;
+}
+
+.pdf-document-container .react-pdf__Page {
+  background-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.pdf-document-container .react-pdf__Page__canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   MOBILE PDF VIEWER
+========================================== */
+
+@media (max-width: 768px) {
+  .pdf-viewer-toolbar {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .pdf-document-container {
+    height: 70vh;
+    padding: 12px;
+  }
+
+  .pdf-page-counter {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   PHASE 7 PART D
+   STEGANOGRAPHY INFORMATION PANEL
+========================================== */
+
+.stego-info-card {
+  border: 1px solid #d8e7e7;
+}
+
+.stego-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stego-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #e4f3f3;
+  color: #008080;
+}
+
+.stego-info-field {
+  height: 100%;
+  min-height: 88px;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.stego-info-field small {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 7px;
+}
+
+.stego-info-field div {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ==========================================
+   SHA-256 HASH DISPLAY
+========================================== */
+
+.stego-hash-section {
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.stego-hash-value {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  background: #eef2f5;
+  color: #334155;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: break-all;
+  user-select: text;
+}
+
+.stego-verification-section {
+  padding: 15px;
+  border: 1px solid #dce5e8;
+  border-radius: 9px;
+}
+
+/* ==========================================
+   STEGANOGRAPHIC IMAGE VIEWER
+========================================== */
+
+.stego-viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.stego-image-container {
+  width: 100%;
+  height: 58vh;
+  min-height: 300px;
+  overflow: auto;
+  padding: 20px;
+  background: #e2e8f0;
+  border: 1px solid #d5dfe7;
+  border-radius: 10px;
+}
+
+.stego-preview-image {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 4px;
+  object-fit: contain;
+  box-shadow: 0 3px 14px
+    rgba(15, 23, 42, 0.12);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+  .stego-info-header {
+    align-items: flex-start;
+  }
+
+  .stego-info-field {
+    min-height: 75px;
+    padding: 12px;
+  }
+
+  .stego-info-field div {
+    font-size: 14px;
+  }
+
+  .stego-viewer-toolbar {
+    justify-content: center;
+  }
+
+  .stego-image-container {
+    min-height: 240px;
+    height: 50vh;
+    padding: 8px;
+  }
+
+  .stego-hash-value {
+    font-size: 11px;
+  }
+}

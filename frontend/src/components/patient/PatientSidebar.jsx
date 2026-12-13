@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-
+import { FaFileMedical } from "react-icons/fa";
 import {
   LayoutDashboard,
   UserRoundPlus,
@@ -36,6 +36,11 @@ const menuItems = [
     path: "/profile/change-password",
     icon: LockKeyhole,
   },
+  {
+  label: "My Medical Reports",
+  path: "/patient/reports",
+  icon: FaFileMedical,
+},
 ];
 
 const PatientSidebar = ({ onLogout, onNavigate }) => {

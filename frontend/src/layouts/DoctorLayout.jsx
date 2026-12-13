@@ -27,6 +27,11 @@ import {
 } from "../redux/slices/directorySlice.js";
 
 import "../styles/carePortal.css";
+import {
+  FaFileMedical,
+  FaFileUpload,
+  FaInbox,
+} from "react-icons/fa";
 
 const DoctorLayout = ({ onLogout }) => {
     const dispatch = useDispatch();

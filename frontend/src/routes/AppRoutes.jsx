@@ -82,6 +82,26 @@ import DoctorDirectory from "../pages/doctor/DoctorDirectory.jsx";
 import RelationshipRequests from "../pages/patient/RelationshipRequests.jsx";
 import MyDoctors from "../pages/patient/MyDoctors.jsx";
 
+// ==========================================
+// PHASE 7 - DOCTOR MEDICAL REPORTS
+// ==========================================
+
+import UploadReport from "../pages/doctor/reports/UploadReport.jsx";
+
+import MyReports from "../pages/doctor/reports/MyReports.jsx";
+
+import ReceivedReports from "../pages/doctor/reports/ReceivedReports.jsx";
+
+import ReportDetails from "../pages/doctor/reports/ReportDetails.jsx";
+
+// ==========================================
+// PHASE 7 - PATIENT MEDICAL REPORTS
+// ==========================================
+
+import PatientReports from "../pages/patient/reports/PatientReports.jsx";
+
+import PatientReportDetails from "../pages/patient/reports/PatientReportDetails.jsx";
+
 // Logout Hook
 import usePortalLogout from "../hooks/usePortalLogout.js";
 
@@ -209,6 +229,13 @@ function AppRoutes() {
 
             {/* Doctor Directory */}
             <Route path="directory" element={<DoctorDirectory />} />
+            <Route path="reports" element={<MyReports />} />
+
+            <Route path="reports/upload" element={<UploadReport />} />
+
+            <Route path="reports/received" element={<ReceivedReports />} />
+
+            <Route path="reports/:id" element={<ReportDetails />} />
           </Route>
         </Route>
 
@@ -239,6 +266,9 @@ function AppRoutes() {
 
             {/* My Doctors */}
             <Route path="my-doctors" element={<MyDoctors />} />
+            <Route path="reports" element={<PatientReports />} />
+
+            <Route path="reports/:id" element={<PatientReportDetails />} />
           </Route>
         </Route>
       </Route>

@@ -13,6 +13,7 @@ import cloudinary from "./config/cloudinary.js";
 import authRoutes from "./routes/authRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import reportRoutes from "./routes/reportRoutes.js";
 
 // Phase 5 Routes
 import relationshipRoutes from "./routes/relationshipRoute.js";
@@ -40,6 +41,11 @@ app.use(
     cors({
         origin: env.CLIENT_URL,
         credentials: true,
+        exposedHeaders: [
+            "Content-Disposition",
+            "X-Stego-SHA256",
+            "X-Integrity-Verified",
+    ],
     }),
 );
 
@@ -194,7 +200,7 @@ app.use("/api/directory", directoryRoutes);
 
 // app.use("/api/doctors", doctorRoutes);
 // app.use("/api/patients", patientRoutes);
-// app.use("/api/reports", reportRoutes);
+app.use("/api/reports", reportRoutes);
 // app.use("/api/requests", requestRoutes);
 // app.use("/api/consent", consentRoutes);
 // app.use("/api/emergency", emergencyRoutes);

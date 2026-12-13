@@ -11,6 +11,11 @@ import {
   LogOut,
   Stethoscope,
 } from "lucide-react";
+import {
+  FaFileMedical,
+  FaFileUpload,
+  FaInbox,
+} from "react-icons/fa";
 
 const menuItems = [
   {
@@ -48,6 +53,21 @@ const menuItems = [
     path: "/profile/change-password",
     icon: LockKeyhole,
   },
+  {
+  label: "My Reports",
+  path: "/doctor/reports",
+  icon: FaFileMedical,
+},
+{
+  label: "Upload Report",
+  path: "/doctor/reports/upload",
+  icon: FaFileUpload,
+},
+{
+  label: "Received Reports",
+  path: "/doctor/reports/received",
+  icon: FaInbox,
+},
 ];
 
 const DoctorSidebar = ({ onLogout, onNavigate }) => {

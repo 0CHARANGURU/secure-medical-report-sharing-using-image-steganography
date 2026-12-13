@@ -18,6 +18,9 @@ import {
 import {
     clearDirectoryState
 } from "../redux/slices/directorySlice.js";
+import {
+  clearReportState,
+} from "../redux/slices/reportSlice.js";
 
 const usePortalLogout = () => {
     const dispatch = useDispatch();
@@ -25,6 +28,8 @@ const usePortalLogout = () => {
 
     const handleLogout = async () => {
         try {
+            dispatch(clearReportState());
+
             await dispatch(logoutUser()).unwrap();
 
             dispatch(clearMyProfile());
@@ -32,6 +37,7 @@ const usePortalLogout = () => {
             dispatch(clearRelationshipState());
 
             dispatch(clearDirectoryState());
+            dispatch(clearReportState());
 
             toast.success("Logged out successfully");
 
