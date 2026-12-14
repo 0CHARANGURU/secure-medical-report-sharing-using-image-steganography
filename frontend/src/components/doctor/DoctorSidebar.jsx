@@ -15,6 +15,7 @@ import {
   FaFileMedical,
   FaFileUpload,
   FaInbox,
+  FaPaperPlane,
 } from "react-icons/fa";
 
 const menuItems = [
@@ -67,6 +68,23 @@ const menuItems = [
   label: "Received Reports",
   path: "/doctor/reports/received",
   icon: FaInbox,
+},
+{
+    label: "Create Report Request",
+    path: "/doctor/report-requests/create",
+    icon: FaFileMedical
+},
+
+{
+    label: "Sent Report Requests",
+    path: "/doctor/report-requests/sent",
+    icon: FaPaperPlane
+},
+
+{
+    label: "Received Report Requests",
+    path: "/doctor/report-requests/received",
+    icon: FaInbox
 },
 ];
 

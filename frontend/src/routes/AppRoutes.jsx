@@ -108,6 +108,13 @@ import usePortalLogout from "../hooks/usePortalLogout.js";
 // ==========================
 // ROUTE PROTECTION
 // ==========================
+import CreateReportRequest from "../pages/doctor/CreateReportRequest.jsx";
+
+import SentReportRequests from "../pages/doctor/SentReportRequests.jsx";
+
+import ReceivedReportRequests from "../pages/doctor/ReceivedReportRequests.jsx";
+
+import ReportRequestDetails from "../pages/doctor/ReportRequestDetails.jsx";
 
 import ProtectedRoute from "./ProtectedRoute.jsx";
 
@@ -236,6 +243,27 @@ function AppRoutes() {
             <Route path="reports/received" element={<ReceivedReports />} />
 
             <Route path="reports/:id" element={<ReportDetails />} />
+            {/* Phase 8 - Medical Report Requests */}
+
+            <Route
+              path="report-requests/create"
+              element={<CreateReportRequest />}
+            />
+
+            <Route
+              path="report-requests/sent"
+              element={<SentReportRequests />}
+            />
+
+            <Route
+              path="report-requests/received"
+              element={<ReceivedReportRequests />}
+            />
+
+            <Route
+              path="report-requests/:requestId"
+              element={<ReportRequestDetails />}
+            />
           </Route>
         </Route>
 

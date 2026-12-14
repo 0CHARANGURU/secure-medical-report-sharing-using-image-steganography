@@ -12,6 +12,8 @@ import relationshipReducer from "./slices/relationshipSlice.js";
 import directoryReducer from "./slices/directorySlice.js";
 
 import reportReducer from "./slices/reportSlice.js";
+import reportRequestReducer
+    from "./slices/reportRequestSlice.js";
 
 const store = configureStore({
 
@@ -21,6 +23,7 @@ const store = configureStore({
         relationships: relationshipReducer,
         directory: directoryReducer,
         reports: reportReducer,
+        reportRequests: reportRequestReducer,
     },
 
     devTools: import.meta.env.DEV

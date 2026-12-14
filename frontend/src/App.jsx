@@ -22,7 +22,6 @@ import {
 } from "./redux/slices/reportSlice.js";
 
 import AppRoutes from "./routes/AppRoutes.jsx";
-
 import "react-toastify/dist/ReactToastify.css";
 
 import "./styles/reports.css";

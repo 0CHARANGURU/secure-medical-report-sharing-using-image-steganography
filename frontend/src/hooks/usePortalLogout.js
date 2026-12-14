@@ -22,6 +22,12 @@ import {
   clearReportState,
 } from "../redux/slices/reportSlice.js";
 
+import {
+
+    clearReportRequestState
+
+} from "../redux/slices/reportRequestSlice.js";
+
 const usePortalLogout = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -38,6 +44,7 @@ const usePortalLogout = () => {
 
             dispatch(clearDirectoryState());
             dispatch(clearReportState());
+            dispatch(clearReportRequestState());
 
             toast.success("Logged out successfully");
 

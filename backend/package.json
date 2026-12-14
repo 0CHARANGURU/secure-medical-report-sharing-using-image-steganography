@@ -11,6 +11,7 @@
     "dev": "nodemon src/server.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
     "test:reports": "node --test src/tests/reportFoundation.test.js",
+    "test:requests": "node src/tests/reportRequestSmokeTest.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

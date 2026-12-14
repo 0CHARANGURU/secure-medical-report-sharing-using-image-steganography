@@ -25,6 +25,8 @@ import ApiError from "./utils/ApiError.js";
 // Middleware
 import { errorMiddleware } from "./middleware/errorMiddleware.js";
 
+import reportRequestRoutes from "./routes/reportRequestRoutes.js";
+
 const app = express();
 
 // ================================
@@ -201,7 +203,7 @@ app.use("/api/directory", directoryRoutes);
 // app.use("/api/doctors", doctorRoutes);
 // app.use("/api/patients", patientRoutes);
 app.use("/api/reports", reportRoutes);
-// app.use("/api/requests", requestRoutes);
+app.use("/api/requests", reportRequestRoutes);
 // app.use("/api/consent", consentRoutes);
 // app.use("/api/emergency", emergencyRoutes);
 // app.use("/api/notifications", notificationRoutes);
