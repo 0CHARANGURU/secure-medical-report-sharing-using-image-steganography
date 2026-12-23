@@ -24,6 +24,7 @@ import {
   buildReportAccessFilter,
   getAccessibleReport,
   validateObjectId,
+  getSharedAccessibleReport,
 } from "./accessService.js";
 
 import { validateReportFiles } from "../middleware/uploadMiddleware.js";
@@ -469,18 +470,29 @@ export const retrieveMedicalReport = async ({
   actor,
 
   reportId,
+
+  sharedRequestId = null,
 }) => {
+  const isSharedAccess = sharedRequestId !== null;
+
+  if (isSharedAccess) {
+    validateObjectId(reportId, "report ID");
+    validateObjectId(sharedRequestId, "shared request ID");
+  }
   // 1. Validate access before cloud retrieval
 
-  const report = await getAccessibleReport(
-    actor,
-
-    reportId,
-
-    {
-      includeStorageFields: true,
-    },
-  );
+  const report = isSharedAccess
+    ? await getSharedAccessibleReport(
+        actor,
+        sharedRequestId,
+        reportId,
+        { includeStorageFields: true },
+      )
+    : await getAccessibleReport(
+        actor,
+        reportId,
+        { includeStorageFields: true },
+      );
 
   // 2. Download original stego image
 
@@ -544,11 +556,34 @@ export const retrieveMedicalReport = async ({
 
   // 7. Recheck permission before returning bytes
 
-  await getAccessibleReport(
-    actor,
+  if (isSharedAccess) {
+    const currentReport = await getSharedAccessibleReport(
+      actor,
+      sharedRequestId,
+      report._id,
+      { includeStorageFields: true },
+    );
 
-    reportId,
-  );
+    // Prevent delivery if storage metadata changed during retrieval.
+    if (
+      currentReport.cloudinaryPublicId !== report.cloudinaryPublicId ||
+      currentReport.stegoImageHash !== report.stegoImageHash ||
+      currentReport.originalFileHash !== report.originalFileHash ||
+      currentReport.fileSize !== report.fileSize ||
+      currentReport.mimeType !== report.mimeType ||
+      currentReport.originalFileName !== report.originalFileName
+    ) {
+      throw new ApiError(
+        409,
+        "Medical report changed during retrieval. Please retry.",
+      );
+    }
+  } else {
+    await getAccessibleReport(
+      actor,
+      reportId,
+    );
+  }
 
   // 8. Return recovered medical report
 

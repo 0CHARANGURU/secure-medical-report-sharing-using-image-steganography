@@ -10,6 +10,7 @@ import {
   LockKeyhole,
   LogOut,
   Stethoscope,
+  FileCheck2
 } from "lucide-react";
 import {
   FaFileMedical,
@@ -85,6 +86,11 @@ const menuItems = [
     label: "Received Report Requests",
     path: "/doctor/report-requests/received",
     icon: FaInbox
+},
+{
+  label: "Shared Reports",
+  path: "/doctor/shared-reports",
+  icon: FileCheck2,
 },
 ];
 

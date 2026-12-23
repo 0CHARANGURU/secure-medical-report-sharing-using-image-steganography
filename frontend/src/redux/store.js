@@ -14,6 +14,8 @@ import directoryReducer from "./slices/directorySlice.js";
 import reportReducer from "./slices/reportSlice.js";
 import reportRequestReducer
     from "./slices/reportRequestSlice.js";
+import consentReducer from "./slices/consentSlice.js";
+import emergencyReducer from "./slices/emergencySlice.js";
 
 const store = configureStore({
 
@@ -24,6 +26,8 @@ const store = configureStore({
         directory: directoryReducer,
         reports: reportReducer,
         reportRequests: reportRequestReducer,
+        consents: consentReducer,
+        emergencies: emergencyReducer,
     },
 
     devTools: import.meta.env.DEV

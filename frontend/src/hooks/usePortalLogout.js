@@ -6,7 +6,9 @@ import {
     
     logoutUser
 } from "../redux/slices/authSlice.js";
-
+import {
+  clearEmergencyState,
+} from "../redux/slices/emergencySlice.js";
 import {
     clearMyProfile
 } from "../redux/slices/userSlice.js";
@@ -28,6 +30,10 @@ import {
 
 } from "../redux/slices/reportRequestSlice.js";
 
+import {
+  clearConsentState,
+} from "../redux/slices/consentSlice.js";
+
 const usePortalLogout = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -45,6 +51,8 @@ const usePortalLogout = () => {
             dispatch(clearDirectoryState());
             dispatch(clearReportState());
             dispatch(clearReportRequestState());
+            dispatch(clearConsentState());
+            dispatch(clearEmergencyState());
 
             toast.success("Logged out successfully");
 

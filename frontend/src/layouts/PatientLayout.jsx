@@ -28,6 +28,10 @@ import {
 
 import "../styles/carePortal.css";
 
+import {
+  EmergencyNotificationBell,
+} from "../components/emergency/EmergencyUI.jsx";
+
 const PatientLayout = ({ onLogout }) => {
     const dispatch = useDispatch();
 
@@ -99,6 +103,7 @@ const PatientLayout = ({ onLogout }) => {
                     </div>
 
                     <div className="care-account">
+                        <EmergencyNotificationBell />
 
                         <UserRound size={20} />
 

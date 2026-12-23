@@ -4,11 +4,7 @@ import * as reportRequestService from "../services/reportRequestService.js";
 // 1. CREATE REPORT REQUEST
 // ========================================
 
-export const createReportRequest = async (
-  req,
-  res,
-  next
-) => {
+export const createReportRequest = async (req, res, next) => {
   try {
     const doctorId = req.user._id;
 
@@ -16,17 +12,17 @@ export const createReportRequest = async (
       recipientDoctorId,
       patientId,
       purpose,
+      isEmergency,
+      emergencyReason,
     } = req.body;
 
-    const request =
-      await reportRequestService.createReportRequest(
-        doctorId,
-        {
-          recipientDoctorId,
-          patientId,
-          purpose,
-        }
-      );
+    const request = await reportRequestService.createReportRequest(doctorId, {
+      recipientDoctorId,
+      patientId,
+      purpose,
+      isEmergency,
+      emergencyReason,
+    });
 
     return res.status(201).json({
       success: true,
@@ -44,29 +40,17 @@ export const createReportRequest = async (
 // 2. GET SENT REPORT REQUESTS
 // ========================================
 
-export const getSentReportRequests = async (
-  req,
-  res,
-  next
-) => {
+export const getSentReportRequests = async (req, res, next) => {
   try {
     const doctorId = req.user._id;
 
-    const {
-      status,
-      page = 1,
-      limit = 10,
-    } = req.query;
+    const { status, page = 1, limit = 10 } = req.query;
 
-    const result =
-      await reportRequestService.getSentReportRequests(
-        doctorId,
-        {
-          status,
-          page: Number(page),
-          limit: Number(limit),
-        }
-      );
+    const result = await reportRequestService.getSentReportRequests(doctorId, {
+      status,
+      page: Number(page),
+      limit: Number(limit),
+    });
 
     return res.status(200).json({
       success: true,
@@ -86,29 +70,20 @@ export const getSentReportRequests = async (
 // 3. GET RECEIVED REPORT REQUESTS
 // ========================================
 
-export const getReceivedReportRequests = async (
-  req,
-  res,
-  next
-) => {
+export const getReceivedReportRequests = async (req, res, next) => {
   try {
     const doctorId = req.user._id;
 
-    const {
-      status,
-      page = 1,
-      limit = 10,
-    } = req.query;
+    const { status, page = 1, limit = 10 } = req.query;
 
-    const result =
-      await reportRequestService.getReceivedReportRequests(
-        doctorId,
-        {
-          status,
-          page: Number(page),
-          limit: Number(limit),
-        }
-      );
+    const result = await reportRequestService.getReceivedReportRequests(
+      doctorId,
+      {
+        status,
+        page: Number(page),
+        limit: Number(limit),
+      },
+    );
 
     return res.status(200).json({
       success: true,
@@ -128,21 +103,16 @@ export const getReceivedReportRequests = async (
 // 4. GET INDIVIDUAL REQUEST DETAILS
 // ========================================
 
-export const getReportRequestDetails = async (
-  req,
-  res,
-  next
-) => {
+export const getReportRequestDetails = async (req, res, next) => {
   try {
     const doctorId = req.user._id;
 
     const { requestId } = req.params;
 
-    const request =
-      await reportRequestService.getReportRequestDetails(
-        doctorId,
-        requestId
-      );
+    const request = await reportRequestService.getReportRequestDetails(
+      doctorId,
+      requestId,
+    );
 
     return res.status(200).json({
       success: true,
@@ -160,21 +130,16 @@ export const getReportRequestDetails = async (
 // 5. GET ELIGIBLE REPORTS
 // ========================================
 
-export const getEligibleReports = async (
-  req,
-  res,
-  next
-) => {
+export const getEligibleReports = async (req, res, next) => {
   try {
     const doctorId = req.user._id;
 
     const { requestId } = req.params;
 
-    const reports =
-      await reportRequestService.getEligibleReports(
-        doctorId,
-        requestId
-      );
+    const reports = await reportRequestService.getEligibleReports(
+      doctorId,
+      requestId,
+    );
 
     return res.status(200).json({
       success: true,
@@ -194,36 +159,30 @@ export const getEligibleReports = async (
 // 6. ACCEPT REPORT REQUEST
 // ========================================
 
-export const acceptReportRequest = async (
-  req,
-  res,
-  next
-) => {
+export const acceptReportRequest = async (req, res, next) => {
   try {
     const doctorId = req.user._id;
 
     const { requestId } = req.params;
 
-    const {
-      reportId,
-      responseMessage = "",
-    } = req.body;
+    const { reportId, responseMessage = "" } = req.body;
 
-    const request =
-      await reportRequestService.acceptReportRequest(
-        doctorId,
-        requestId,
-        {
-          reportId,
-          responseMessage,
-        }
-      );
+    const request = await reportRequestService.acceptReportRequest(
+      doctorId,
+      requestId,
+      {
+        reportId,
+        responseMessage,
+      },
+    );
 
     return res.status(200).json({
       success: true,
 
       message:
-        "Request accepted. Awaiting patient consent",
+        request.status === "EMERGENCY_GRANTED"
+          ? "Temporary emergency access granted"
+          : "Request accepted. Awaiting patient consent",
 
       data: request,
     });
@@ -236,11 +195,7 @@ export const acceptReportRequest = async (
 // 7. REJECT REPORT REQUEST
 // ========================================
 
-export const rejectReportRequest = async (
-  req,
-  res,
-  next
-) => {
+export const rejectReportRequest = async (req, res, next) => {
   try {
     const doctorId = req.user._id;
 
@@ -248,12 +203,11 @@ export const rejectReportRequest = async (
 
     const { responseMessage } = req.body;
 
-    const request =
-      await reportRequestService.rejectReportRequest(
-        doctorId,
-        requestId,
-        responseMessage
-      );
+    const request = await reportRequestService.rejectReportRequest(
+      doctorId,
+      requestId,
+      responseMessage,
+    );
 
     return res.status(200).json({
       success: true,
@@ -271,21 +225,16 @@ export const rejectReportRequest = async (
 // 8. CANCEL REPORT REQUEST
 // ========================================
 
-export const cancelReportRequest = async (
-  req,
-  res,
-  next
-) => {
+export const cancelReportRequest = async (req, res, next) => {
   try {
     const doctorId = req.user._id;
 
     const { requestId } = req.params;
 
-    const request =
-      await reportRequestService.cancelReportRequest(
-        doctorId,
-        requestId
-      );
+    const request = await reportRequestService.cancelReportRequest(
+      doctorId,
+      requestId,
+    );
 
     return res.status(200).json({
       success: true,

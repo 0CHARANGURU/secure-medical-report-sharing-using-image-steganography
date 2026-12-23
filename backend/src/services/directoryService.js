@@ -96,6 +96,21 @@ export const getDoctorDirectory = async (requesterId, query = {}) => {
       $ne: requester._id,
     },
   };
+  const search = query.search?.trim();
+
+if (search) {
+    const escapedSearch = search.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+    );
+
+    const searchRegex = new RegExp(escapedSearch, "i");
+
+    filter.$or = [
+        { name: searchRegex },
+        { userId: searchRegex }
+    ];
+}
 
   const [users, total] = await Promise.all([
     User.find(filter)

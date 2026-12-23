@@ -116,11 +116,32 @@ import ReceivedReportRequests from "../pages/doctor/ReceivedReportRequests.jsx";
 
 import ReportRequestDetails from "../pages/doctor/ReportRequestDetails.jsx";
 
+// Phase 9 - Patient consent pages
+
+import {
+  ConsentRequests,
+  ConsentHistory,
+  ConsentDetails,
+} from "../pages/patient/PatientConsentPages.jsx";
+
+// Phase 9 - Doctor shared reports
+
+import {
+  SharedReports,
+  SharedReportDetails,
+} from "../pages/doctor/DoctorSharedReportPages.jsx";
+
 import ProtectedRoute from "./ProtectedRoute.jsx";
 
 import PublicRoute from "./PublicRoute.jsx";
 
 import RoleRoute from "./RoleRoute.jsx";
+
+import {
+  EmergencyHistory,
+  EmergencyNotifications,
+  EmergencyDetails,
+} from "../pages/patient/PatientEmergencyPages.jsx";
 
 function AppRoutes() {
   const handleLogout = usePortalLogout();
@@ -264,6 +285,15 @@ function AppRoutes() {
               path="report-requests/:requestId"
               element={<ReportRequestDetails />}
             />
+            {/* Phase 9 - Shared Medical Reports */}
+
+            <Route path="shared-reports" element={<SharedReports />} />
+
+            <Route
+              path="shared-reports/:requestId"
+              element={<SharedReportDetails />}
+            />
+            
           </Route>
         </Route>
 
@@ -297,6 +327,26 @@ function AppRoutes() {
             <Route path="reports" element={<PatientReports />} />
 
             <Route path="reports/:id" element={<PatientReportDetails />} />
+            {/* Phase 9 - Patient Consent Management */}
+
+            <Route path="consents" element={<ConsentRequests />} />
+
+            <Route path="consents/history" element={<ConsentHistory />} />
+
+            <Route path="consents/:requestId" element={<ConsentDetails />} />
+            {/* Phase 10 - Emergency access */}
+
+            <Route path="emergencies" element={<EmergencyHistory />} />
+
+            <Route
+              path="emergencies/notifications"
+              element={<EmergencyNotifications />}
+            />
+
+            <Route
+              path="emergencies/:requestId"
+              element={<EmergencyDetails />}
+            />
           </Route>
         </Route>
       </Route>

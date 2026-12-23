@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { FaFileMedical } from "react-icons/fa";
+
 import {
   LayoutDashboard,
   UserRoundPlus,
@@ -8,6 +9,10 @@ import {
   LockKeyhole,
   LogOut,
   HeartPulse,
+  ShieldCheck,
+  History,
+  Siren,
+  Bell,
 } from "lucide-react";
 
 const menuItems = [
@@ -37,10 +42,36 @@ const menuItems = [
     icon: LockKeyhole,
   },
   {
-  label: "My Medical Reports",
-  path: "/patient/reports",
-  icon: FaFileMedical,
-},
+    label: "My Medical Reports",
+    path: "/patient/reports",
+    icon: FaFileMedical,
+  },
+  {
+    label: "Consent Requests",
+    path: "/patient/consents",
+    icon: ShieldCheck,
+  },
+  {
+    label: "Consent History",
+    path: "/patient/consents/history",
+    icon: History,
+  },
+
+  // Phase 10 - Emergency History
+
+  {
+    label: "Emergency History",
+    path: "/patient/emergencies",
+    icon: Siren,
+  },
+
+  // Phase 10 - Emergency Notifications
+
+  {
+    label: "Emergency Notifications",
+    path: "/patient/emergencies/notifications",
+    icon: Bell,
+  },
 ];
 
 const PatientSidebar = ({ onLogout, onNavigate }) => {
@@ -69,14 +100,19 @@ const PatientSidebar = ({ onLogout, onNavigate }) => {
                 `care-nav-link ${isActive ? "active" : ""}`
               }
             >
-              <Icon size={20} />
+              {Icon && <Icon size={20} />}
+
               <span>{item.label}</span>
             </NavLink>
           );
         })}
       </nav>
 
-      <button type="button" className="care-logout" onClick={onLogout}>
+      <button
+        type="button"
+        className="care-logout"
+        onClick={onLogout}
+      >
         <LogOut size={20} />
         Logout
       </button>

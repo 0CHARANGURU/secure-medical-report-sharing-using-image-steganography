@@ -27,6 +27,10 @@ import { errorMiddleware } from "./middleware/errorMiddleware.js";
 
 import reportRequestRoutes from "./routes/reportRequestRoutes.js";
 
+import consentRoutes from "./routes/consentRoutes.js";
+
+import emergencyRoutes from "./routes/emergencyRoutes.js";
+
 const app = express();
 
 // ================================
@@ -204,8 +208,8 @@ app.use("/api/directory", directoryRoutes);
 // app.use("/api/patients", patientRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/requests", reportRequestRoutes);
-// app.use("/api/consent", consentRoutes);
-// app.use("/api/emergency", emergencyRoutes);
+app.use("/api/consents", consentRoutes);
+app.use("/api/emergencies", emergencyRoutes);
 // app.use("/api/notifications", notificationRoutes);
 // app.use("/api/audit", auditRoutes);
 

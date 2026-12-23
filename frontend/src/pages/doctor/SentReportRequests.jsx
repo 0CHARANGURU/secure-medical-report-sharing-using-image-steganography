@@ -1,6 +1,7 @@
 import ReportRequestList
     from "../../components/reportRequests/ReportRequestList.jsx";
 
+
 const SentReportRequests = () => {
 
     return (

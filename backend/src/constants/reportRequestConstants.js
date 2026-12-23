@@ -11,6 +11,8 @@ export const REPORT_REQUEST_STATUS = Object.freeze({
 
   DENIED: "DENIED",
 
+  EMERGENCY_GRANTED: "EMERGENCY_GRANTED",
+
   REVOKED: "REVOKED",
 
   EXPIRED: "EXPIRED",
@@ -31,3 +33,29 @@ export const REPORT_REQUEST_LIMITS = Object.freeze({
 
   MAX_REPORTS: 1,
 });
+
+// Phase 9 - Additional export
+
+export const REPORT_REQUEST_STATUS_VALUES = Object.values(
+  REPORT_REQUEST_STATUS
+);
+
+// Statuses that prevent duplicate ongoing requests
+
+export const OPEN_REPORT_REQUEST_STATUSES = Object.freeze([
+  REPORT_REQUEST_STATUS.PENDING,
+
+  REPORT_REQUEST_STATUS.AWAITING_CONSENT,
+]);
+
+export const EMERGENCY_LIMITS = Object.freeze({
+  MIN_REASON_LENGTH: 20,
+
+  MAX_REASON_LENGTH: 1000,
+});
+
+export const GRANTED_REPORT_REQUEST_STATUSES = [
+  REPORT_REQUEST_STATUS.APPROVED,
+
+  REPORT_REQUEST_STATUS.EMERGENCY_GRANTED,
+];

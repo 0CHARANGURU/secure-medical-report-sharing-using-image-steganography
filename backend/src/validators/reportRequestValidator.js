@@ -41,6 +41,48 @@ export const createReportRequestValidator = [
     .withMessage(
       "Purpose must contain 10 to 1000 characters"
     ),
+    body("isEmergency")
+  .optional()
+  .custom((value) => {
+    if (typeof value !== "boolean") {
+      throw new Error(
+        "isEmergency must be a boolean"
+      );
+    }
+
+    return true;
+  }),
+
+body("emergencyReason")
+  .optional()
+  .isString()
+  .withMessage(
+    "Emergency reason must be a string"
+  )
+  .bail()
+  .trim()
+  .isLength({
+    max: 1000,
+  })
+  .withMessage(
+    "Emergency reason cannot exceed 1000 characters"
+  ),
+
+body().custom((value) => {
+  if (
+    value.isEmergency === true &&
+    (
+      typeof value.emergencyReason !== "string" ||
+      value.emergencyReason.trim().length < 20
+    )
+  ) {
+    throw new Error(
+      "Emergency justification must contain at least 20 characters"
+    );
+  }
+
+  return true;
+}),
 ];
 
 // Request ID validation

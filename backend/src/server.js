@@ -1,35 +1,67 @@
 import app from "./app.js";
 import connectDB from "./config/db.js";
 import { env } from "./config/env.js";
-// Phase 5
+
+// Existing models
 import DoctorPatient from "./models/DoctorPatient.js";
 import MedicalReport from "./models/MedicalReport.js";
 import ReportRequest from "./models/ReportRequest.js";
 
+// Phase 10
+import {
+  startEmergencyExpiryJob,
+  stopEmergencyExpiryJob,
+} from "./jobs/emergencyExpiryJob.js";
 
+import {
+  getEmergencyConfig,
+} from "./config/emergencyConfig.js";
 
 const startServer = async () => {
   try {
+    // Validate emergency configuration
+    getEmergencyConfig();
+
+    // Existing MongoDB connection
     await connectDB();
+
     await DoctorPatient.createIndexes();
 
-    console.log("DoctorPatient indexes initialized"); 
+    console.log("DoctorPatient indexes initialized");
 
-    app.listen(env.PORT, () => {
-      console.log(`Server running at http://localhost:${env.PORT}`);
-    });
     await MedicalReport.init();
 
     console.log("MedicalReport model initialized");
+
     await ReportRequest.createIndexes();
 
-console.log("ReportRequest indexes initialized");
-  } catch (error) {
-    console.error(`Server startup failed: ${error.message}`);
+    console.log("ReportRequest indexes initialized");
 
+    // Phase 10 - Start emergency expiry job
+    startEmergencyExpiryJob();
+
+    // Existing Express server
+    app.listen(env.PORT, () => {
+      console.log(
+        `Server running at http://localhost:${env.PORT}`
+      );
+    });
+
+  } catch (error) {
+    // Phase 10 - Stop job if startup fails
+    stopEmergencyExpiryJob();
+
+    console.error(
+      `Server startup failed: ${error.message}`
+    );
 
     process.exit(1);
   }
 };
+
+// Phase 10 - Cleanup on normal process exit
+process.once("exit", () => {
+  stopEmergencyExpiryJob();
+});
 
 startServer();

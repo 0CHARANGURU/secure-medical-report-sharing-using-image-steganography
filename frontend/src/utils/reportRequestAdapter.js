@@ -159,7 +159,7 @@ export const normalizeDoctors = (
 
             _id: id,
 
-            userId: doctor.userId || "",
+            doctorId: doctor.doctorId || "",
 
             name: doctor.name || "Doctor"
 

@@ -12,6 +12,9 @@
     "seed:admin": "node src/scripts/seedAdmin.js",
     "test:reports": "node --test src/tests/reportFoundation.test.js",
     "test:requests": "node src/tests/reportRequestSmokeTest.js",
+    "test:consents": "node src/tests/consentSmoke.test.js",
+    "test:emergency": "node --test src/tests/emergencyPolicy.test.js",
+    "test:emergency:smoke": "node src/tests/emergencySmokeTest.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

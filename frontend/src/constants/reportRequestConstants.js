@@ -6,7 +6,8 @@ export const REPORT_REQUEST_STATUS = Object.freeze({
     APPROVED: "APPROVED",
     DENIED: "DENIED",
     REVOKED: "REVOKED",
-    EXPIRED: "EXPIRED"
+    EXPIRED: "EXPIRED",
+    EMERGENCY_GRANTED: "EMERGENCY_GRANTED",
 });
 
 export const REPORT_REQUEST_STATUS_VALUES =
@@ -20,7 +21,8 @@ export const REPORT_REQUEST_STATUS_LABELS = {
     APPROVED: "Approved",
     DENIED: "Denied",
     REVOKED: "Revoked",
-    EXPIRED: "Expired"
+    EXPIRED: "Expired",
+    EMERGENCY_GRANTED: "Emergency granted",
 };
 
 export const REPORT_REQUEST_STATUS_COLORS = {
