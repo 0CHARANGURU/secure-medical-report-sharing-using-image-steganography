@@ -484,39 +484,130 @@ export function SharedReportDetails() {
     </div>
   );
 }
-/** Keep normal consent behavior; temporary grants unmount the existing
- * viewers at expiry or when periodic server authorization fails. */
+// /** Keep normal consent behavior; temporary grants unmount the existing
+//  * viewers at expiry or when periodic server authorization fails. */
+// function SharedAccessPanel({ item }) {
+//   const now = useEmergencyClock();
+//   const [blocked, setBlocked] = useState(false);
+//   const activeEmergency = validEmergency(item, now);
+//   const emergency = item.isEmergency === true;
+//   const requestId = objectId(item._id),
+//     reportId = objectId(item.reportId);
+//   useEffect(() => {
+//     setBlocked(false);
+//     if (!emergency || !activeEmergency) return;
+//     let alive = true;
+//     let controller = null;
+//     const check = async () => {
+//       if (controller) return;
+//       controller = new AbortController();
+//       try {
+//         const res = await getSharedReportDetailsAPI(
+//           requestId,
+//           controller.signal,
+//         );
+//         const next = res?.data?.data ?? res?.data ?? res;
+//         if (alive)
+//           setBlocked(
+//             !validEmergency(next) || objectId(next.reportId) !== reportId,
+//           );
+//       } catch {
+//         if (alive) setBlocked(true);
+//       } finally {
+//         controller = null;
+//       }
+//     };
+//     const timer = window.setInterval(check, 15000);
+//     window.addEventListener("focus", check);
+//     return () => {
+//       alive = false;
+//       controller?.abort();
+//       window.clearInterval(timer);
+//       window.removeEventListener("focus", check);
+//     };
+//   }, [requestId, reportId, emergency, activeEmergency]);
+
+//   const canAccess =
+//     Boolean(item.report && requestId && reportId) &&
+//     (emergency
+//       ? activeEmergency && !blocked
+//       : item.status === "APPROVED" &&
+//         item.isActive === true &&
+//         item.consentBypassed !== true &&
+//         !item.revokedAt &&
+//         !item.expiredAt);
+//   return (
+//     <>
+//       {canAccess ? (
+//         <>
+//           <Alert variant={emergency ? "warning" : "success"}>
+//             {emergency
+//               ? "Temporary emergency access. Patient consent was bypassed, not approved."
+//               : "Patient consent approved."}{" "}
+//             Authorization is checked by the server on every retrieval.
+//           </Alert>
+//           <SharedReportActions item={item} />
+//           <SharedStegoVerification requestId={requestId} reportId={reportId} />
+//         </>
+//       ) : (
+//         <Alert variant="warning">
+//           Report access is unavailable.{" "}
+//           {blocked &&
+//             "The latest server authorization check failed. Refresh to retry."}
+//         </Alert>
+//       )}
+//     </>
+//   );
+// }
+
+// Replace ONLY the existing SharedAccessPanel function inside
+// DoctorSharedReportPages.jsx; keep all existing imports, helper functions,
+// ProtectedPdfPreview, SharedReportActions and SharedReportDetails.
+// This replacement uses the already imported hooks and services.
+
+const phase11NormalGrantValid = (grant) =>
+  grant?.status === "APPROVED" && grant?.isActive === true
+  && grant?.isEmergency !== true && grant?.consentBypassed !== true
+  && !grant?.revokedAt && !grant?.expiredAt && !grant?.accessExpiresAt;
+
 function SharedAccessPanel({ item }) {
   const now = useEmergencyClock();
   const [blocked, setBlocked] = useState(false);
-  const activeEmergency = validEmergency(item, now);
-  const emergency = item.isEmergency === true;
-  const requestId = objectId(item._id),
-    reportId = objectId(item.reportId);
+  const emergency = item.isEmergency === true || item.consentBypassed === true
+    || item.status === "EMERGENCY_GRANTED";
+  const requestId = objectId(item._id);
+  const reportId = objectId(item.reportId);
+
+  const eligible = Boolean(item.report && requestId && reportId) && (emergency
+    ? validEmergency(item, now) && !item.revokedAt
+    : phase11NormalGrantValid(item));
+
   useEffect(() => {
-    setBlocked(false);
-    if (!emergency || !activeEmergency) return;
+    if (!eligible) return;
     let alive = true;
     let controller = null;
     const check = async () => {
-      if (controller) return;
+      if (!alive || controller) return;
       controller = new AbortController();
       try {
-        const res = await getSharedReportDetailsAPI(
-          requestId,
-          controller.signal,
-        );
-        const next = res?.data?.data ?? res?.data ?? res;
-        if (alive)
-          setBlocked(
-            !validEmergency(next) || objectId(next.reportId) !== reportId,
-          );
+        const response = await getSharedReportDetailsAPI(requestId, controller.signal);
+        const next = response?.data?.data ?? response?.data ?? response;
+        if (!alive) return;
+        const sameGrant = objectId(next?._id) === requestId
+          && objectId(next?.reportId) === reportId;
+        const allowed = emergency
+          ? validEmergency(next, Date.now()) && !next?.revokedAt
+          : phase11NormalGrantValid(next);
+        setBlocked(!sameGrant || !allowed);
       } catch {
+        // Fail closed on denied access or an unconfirmed current authorization.
         if (alive) setBlocked(true);
       } finally {
         controller = null;
       }
     };
+
+    check();
     const timer = window.setInterval(check, 15000);
     window.addEventListener("focus", check);
     return () => {
@@ -525,37 +616,21 @@ function SharedAccessPanel({ item }) {
       window.clearInterval(timer);
       window.removeEventListener("focus", check);
     };
-  }, [requestId, reportId, emergency, activeEmergency]);
+  }, [requestId, reportId, emergency, eligible]);
 
-  const canAccess =
-    Boolean(item.report && requestId && reportId) &&
-    (emergency
-      ? activeEmergency && !blocked
-      : item.status === "APPROVED" &&
-        item.isActive === true &&
-        item.consentBypassed !== true &&
-        !item.revokedAt &&
-        !item.expiredAt);
-  return (
-    <>
-      {canAccess ? (
-        <>
-          <Alert variant={emergency ? "warning" : "success"}>
-            {emergency
-              ? "Temporary emergency access. Patient consent was bypassed, not approved."
-              : "Patient consent approved."}{" "}
-            Authorization is checked by the server on every retrieval.
-          </Alert>
-          <SharedReportActions item={item} />
-          <SharedStegoVerification requestId={requestId} reportId={reportId} />
-        </>
-      ) : (
-        <Alert variant="warning">
-          Report access is unavailable.{" "}
-          {blocked &&
-            "The latest server authorization check failed. Refresh to retry."}
-        </Alert>
-      )}
-    </>
-  );
+  const canAccess = eligible && !blocked;
+  return <>
+    {canAccess ? <>
+      <Alert variant={emergency ? "warning" : "success"}>
+        {emergency ? "Temporary emergency access. Patient consent was bypassed, not approved."
+          : "Patient consent approved."} The server checks authorization on every retrieval.
+      </Alert>
+      <SharedReportActions item={item} />
+      <SharedStegoVerification requestId={requestId} reportId={reportId} />
+    </> : <Alert variant="warning">
+      Report access is unavailable. {blocked
+        ? "Current authorization could not be confirmed. Refresh the report details to retry."
+        : "The access permission may have been revoked or expired."}
+    </Alert>}
+  </>;
 }

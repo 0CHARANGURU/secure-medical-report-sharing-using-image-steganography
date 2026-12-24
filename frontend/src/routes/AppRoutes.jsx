@@ -143,6 +143,8 @@ import {
   EmergencyDetails,
 } from "../pages/patient/PatientEmergencyPages.jsx";
 
+import PatientAccessManagement from "../pages/patient/PatientAccessManagement.jsx";
+
 function AppRoutes() {
   const handleLogout = usePortalLogout();
   return (
@@ -293,7 +295,6 @@ function AppRoutes() {
               path="shared-reports/:requestId"
               element={<SharedReportDetails />}
             />
-            
           </Route>
         </Route>
 
@@ -347,6 +348,7 @@ function AppRoutes() {
               path="emergencies/:requestId"
               element={<EmergencyDetails />}
             />
+            <Route path="access-grants" element={<PatientAccessManagement />} />
           </Route>
         </Route>
       </Route>

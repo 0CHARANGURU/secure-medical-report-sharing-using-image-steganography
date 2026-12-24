@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { FaFileMedical } from "react-icons/fa";
+import { FaFileMedical,FaShieldAlt } from "react-icons/fa";
 
 import {
   LayoutDashboard,
@@ -14,6 +14,7 @@ import {
   Siren,
   Bell,
 } from "lucide-react";
+
 
 const menuItems = [
   {
@@ -52,6 +53,11 @@ const menuItems = [
     icon: ShieldCheck,
   },
   {
+    label:"Manage Report Access",
+    path:"/patient/access-grants",
+    icon:FaShieldAlt,
+  },
+  {
     label: "Consent History",
     path: "/patient/consents/history",
     icon: History,
@@ -72,6 +78,7 @@ const menuItems = [
     path: "/patient/emergencies/notifications",
     icon: Bell,
   },
+
 ];
 
 const PatientSidebar = ({ onLogout, onNavigate }) => {

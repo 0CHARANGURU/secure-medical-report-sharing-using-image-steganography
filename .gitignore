@@ -17,6 +17,7 @@ postman
 venv/
 
 # Python cache
+.env.phase11-test
 
 __pycache__/
 *.py[cod]

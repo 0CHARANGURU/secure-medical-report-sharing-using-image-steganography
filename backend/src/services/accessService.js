@@ -290,6 +290,9 @@ export const getSharedAccessibleReport = async (
     },
 
     isActive: true,
+    // Phase 11
+    revokedAt: null,
+    expiredAt: null,
   });
 
   // ==========================================
@@ -472,6 +475,9 @@ export const getSharedAccessibleReport = async (
     },
 
     isActive: true,
+     // Phase 11
+    revokedAt: null,
+    expiredAt: null,
   });
 
   // Recheck normal consent or emergency access.

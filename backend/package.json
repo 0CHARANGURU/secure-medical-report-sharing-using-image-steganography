@@ -15,6 +15,7 @@
     "test:consents": "node src/tests/consentSmoke.test.js",
     "test:emergency": "node --test src/tests/emergencyPolicy.test.js",
     "test:emergency:smoke": "node src/tests/emergencySmokeTest.js",
+    "test:revocation": "node --env-file=.env.ph11 src/tests/accessRevocationSmokeTest.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

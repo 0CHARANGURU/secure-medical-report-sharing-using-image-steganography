@@ -34,6 +34,10 @@ import {
   clearConsentState,
 } from "../redux/slices/consentSlice.js";
 
+import {
+    clearAccessRevocationState
+} from "../redux/slices/accessRevocationSlice.js";
+
 const usePortalLogout = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -53,7 +57,7 @@ const usePortalLogout = () => {
             dispatch(clearReportRequestState());
             dispatch(clearConsentState());
             dispatch(clearEmergencyState());
-
+            dispatch(clearAccessRevocationState());
             toast.success("Logged out successfully");
 
             navigate("/login", {

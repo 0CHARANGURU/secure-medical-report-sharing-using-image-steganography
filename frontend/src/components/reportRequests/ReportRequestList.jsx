@@ -352,6 +352,17 @@ const ReportRequestList = ({ type = "sent" }) => {
 
                       <td>
                         <RequestStatusBadge status={request.status} />
+                        {request.status === "REVOKED" && (
+                          <div className="text-danger small mt-1">
+                            Access revoked by patient.
+                          </div>
+                        )}
+
+                        {request.status === "EXPIRED" && (
+                          <div className="text-muted small mt-1">
+                            Access permission expired.
+                          </div>
+                        )}
                       </td>
 
                       <td>{formatRequestDate(request.createdAt)}</td>

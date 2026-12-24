@@ -31,6 +31,8 @@ import consentRoutes from "./routes/consentRoutes.js";
 
 import emergencyRoutes from "./routes/emergencyRoutes.js";
 
+import accessRevocationRoutes   from "./routes/accessRevocationRoutes.js";
+
 const app = express();
 
 // ================================
@@ -210,6 +212,8 @@ app.use("/api/reports", reportRoutes);
 app.use("/api/requests", reportRequestRoutes);
 app.use("/api/consents", consentRoutes);
 app.use("/api/emergencies", emergencyRoutes);
+// Phase 11 - Patient Access Revocation
+app.use("/api/access-grants",accessRevocationRoutes);
 // app.use("/api/notifications", notificationRoutes);
 // app.use("/api/audit", auditRoutes);
 

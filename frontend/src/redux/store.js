@@ -16,6 +16,8 @@ import reportRequestReducer
     from "./slices/reportRequestSlice.js";
 import consentReducer from "./slices/consentSlice.js";
 import emergencyReducer from "./slices/emergencySlice.js";
+import accessRevocationReducer
+    from "./slices/accessRevocationSlice.js";
 
 const store = configureStore({
 
@@ -28,6 +30,7 @@ const store = configureStore({
         reportRequests: reportRequestReducer,
         consents: consentReducer,
         emergencies: emergencyReducer,
+        accessRevocation: accessRevocationReducer,
     },
 
     devTools: import.meta.env.DEV
