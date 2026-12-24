@@ -145,6 +145,12 @@ import {
 
 import PatientAccessManagement from "../pages/patient/PatientAccessManagement.jsx";
 
+// Phase 12 - Notifications and Audit History
+
+import NotificationCenter from "../pages/shared/NotificationCenter.jsx";
+
+import AuditHistory from "../pages/shared/AuditHistory.jsx";
+
 function AppRoutes() {
   const handleLogout = usePortalLogout();
   return (
@@ -210,6 +216,13 @@ function AppRoutes() {
             <Route index element={<Navigate to="dashboard" replace />} />
 
             <Route path="dashboard" element={<AdminDashboard />} />
+            {/* Phase 12 - Admin Notifications */}
+
+            <Route path="notifications" element={<NotificationCenter />} />
+
+            {/* Phase 12 - Admin Audit Logs */}
+
+            <Route path="audit-logs" element={<AuditHistory role="admin" />} />
 
             {/* Doctor Management */}
 
@@ -247,6 +260,13 @@ function AppRoutes() {
 
             {/* Doctor Dashboard */}
             <Route path="dashboard" element={<DoctorDashboard />} />
+            {/* Phase 12 - Doctor Notifications */}
+
+            <Route path="notifications" element={<NotificationCenter />} />
+
+            {/* Phase 12 - Doctor Activity */}
+
+            <Route path="activity" element={<AuditHistory role="doctor" />} />
 
             {/* Search Patient */}
             <Route path="search-patient" element={<SearchPatient />} />
@@ -316,6 +336,13 @@ function AppRoutes() {
 
             {/* Patient Dashboard */}
             <Route path="dashboard" element={<PatientDashboard />} />
+            {/* Phase 12 - Patient Notifications */}
+
+            <Route path="notifications" element={<NotificationCenter />} />
+
+            {/* Phase 12 - Patient Medical Report Activity */}
+
+            <Route path="activity" element={<AuditHistory role="patient" />} />
 
             {/* Relationship Requests */}
             <Route

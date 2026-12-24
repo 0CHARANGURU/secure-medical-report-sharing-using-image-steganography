@@ -1,4 +1,4 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore,combineReducers } from "@reduxjs/toolkit";
 
 import authReducer, {
     clearAuth
@@ -18,25 +18,44 @@ import consentReducer from "./slices/consentSlice.js";
 import emergencyReducer from "./slices/emergencySlice.js";
 import accessRevocationReducer
     from "./slices/accessRevocationSlice.js";
+import notificationReducer
+    from "./slices/notificationSlice.js";
 
-const store = configureStore({
+import auditReducer
+    from "./slices/auditSlice.js";
 
-    reducer: {
-        auth: authReducer,
-        users: userReducer,
-        relationships: relationshipReducer,
-        directory: directoryReducer,
-        reports: reportReducer,
-        reportRequests: reportRequestReducer,
-        consents: consentReducer,
-        emergencies: emergencyReducer,
-        accessRevocation: accessRevocationReducer,
-    },
+import {
+    createActivitySessionReducer
+} from "./activitySessionReducer.js";
 
-    devTools: import.meta.env.DEV
 
+const combinedReducer = combineReducers({
+    // Existing reducers
+    auth: authReducer,
+    users: userReducer,
+    relationships: relationshipReducer,
+    directory: directoryReducer,
+    reports: reportReducer,
+    reportRequests: reportRequestReducer,
+    consents: consentReducer,
+    emergencies: emergencyReducer,
+    accessRevocation: accessRevocationReducer,
+    // Phase 12 reducers
+    notifications: notificationReducer,
+    audit: auditReducer,
 });
 
+const rootReducer = createActivitySessionReducer(
+    combinedReducer,
+    notificationReducer,
+    auditReducer
+);
+
+const store = configureStore({
+    reducer: rootReducer,
+
+    devTools: import.meta.env.DEV
+});
 // Handle expired or invalid authentication sessions
 
 api.interceptors.response.use(

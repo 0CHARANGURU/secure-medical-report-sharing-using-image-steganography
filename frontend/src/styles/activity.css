@@ -1,0 +1,418 @@
+/* ======================================
+   PHASE 12 - ACTIVITY PAGES
+====================================== */
+
+.activity-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    color: #1e293b;
+}
+
+.activity-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.activity-heading h1 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.2;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.activity-heading p {
+    color: #64748b;
+    margin: 0;
+}
+
+/* Activity cards */
+
+.activity-panel {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+}
+
+.activity-panel-body {
+    padding: 20px;
+    min-width: 0;
+}
+
+/* Buttons */
+
+.activity-primary,
+.activity-primary:focus {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+}
+
+.activity-primary:hover,
+.activity-primary:active {
+    background: #115e59 !important;
+    border-color: #115e59 !important;
+    color: #ffffff !important;
+}
+
+/* Filters */
+
+.activity-filter-bar {
+    display: grid;
+    grid-template-columns:
+        minmax(145px, 1fr)
+        minmax(180px, 1.4fr)
+        minmax(120px, 0.7fr);
+
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 18px;
+}
+
+.activity-audit-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.activity-page .form-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 5px;
+}
+
+.activity-count-summary {
+    justify-self: end;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.activity-count-summary strong {
+    color: #0f766e;
+    font-size: 1.45rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Loading and empty states */
+
+.activity-state {
+    text-align: center;
+    padding: 44px 16px;
+    color: #475569;
+}
+
+/* Notification list */
+
+.activity-notification-list {
+    display: grid;
+    gap: 8px;
+}
+
+.activity-notification {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.activity-notification.activity-unread,
+.activity-preview-row.activity-unread {
+    background: #f0fdfa;
+}
+
+.activity-highlight {
+    outline: 2px solid #0f766e;
+    outline-offset: 1px;
+}
+
+.activity-event-icon {
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.activity-event-copy {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.activity-event-copy h2 {
+    font-size: 1rem;
+    font-weight: 650;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.activity-event-copy p {
+    color: #475569;
+    margin: 5px 0 6px;
+}
+
+.activity-time {
+    font-size: 0.79rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.activity-mark-button {
+    flex: none;
+}
+
+/* Pagination */
+
+.activity-pagination {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+/* Admin audit table */
+
+.activity-table {
+    font-size: 0.88rem;
+}
+
+.activity-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.activity-table td {
+    vertical-align: top !important;
+    padding: 13px 10px;
+}
+
+.activity-time-cell {
+    min-width: 155px;
+    color: #475569 !important;
+}
+
+/* Audit details and advanced filters */
+
+.activity-details summary,
+.activity-advanced summary {
+    cursor: pointer;
+    color: #0f766e;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.activity-details {
+    margin-top: 5px;
+}
+
+.activity-details dl {
+    margin: 8px 0 0;
+    font-size: 0.78rem;
+    color: #475569;
+    display: grid;
+    gap: 5px;
+}
+
+.activity-details dt {
+    font-weight: 600;
+}
+
+.activity-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-family:
+        ui-monospace,
+        SFMono-Regular,
+        Consolas,
+        monospace;
+}
+
+.activity-advanced {
+    margin-top: 16px;
+}
+
+/* Activity timeline */
+
+.activity-timeline {
+    display: grid;
+}
+
+.activity-timeline-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 17px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.activity-timeline-row:last-child {
+    border-bottom: 0;
+}
+
+.activity-disclaimer {
+    margin: 14px 0 0;
+    color: #64748b;
+    font-size: 0.81rem;
+}
+
+/* ======================================
+   GENERAL NOTIFICATION BELL
+====================================== */
+
+.activity-bell {
+    flex: none;
+}
+
+.activity-bell-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 34px;
+    margin-right: 9px;
+}
+
+.activity-bell-button::after {
+    display: none;
+}
+
+.activity-bell-count {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+    font-size: 0.67rem;
+}
+
+.activity-bell-menu {
+    width: min(340px, calc(100vw - 28px));
+    max-height: 65vh;
+    overflow-y: auto;
+    z-index: 1040;
+}
+
+.activity-bell-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+.activity-preview-row {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 12px 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.activity-preview-row:active {
+    background: #ccfbf1;
+    color: #134e4a;
+}
+
+.activity-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    background: #0f766e;
+    border-radius: 50%;
+}
+
+.activity-view-all {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 900px) {
+
+    .activity-audit-filters {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .activity-filter-bar {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .activity-count-summary {
+        justify-self: start;
+        text-align: left;
+    }
+}
+
+@media (max-width: 580px) {
+
+    .activity-heading {
+        flex-direction: column;
+    }
+
+    .activity-panel-body {
+        padding: 13px;
+    }
+
+    .activity-filter-bar,
+    .activity-audit-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-notification {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .activity-mark-button {
+        margin-left: 52px;
+    }
+
+    .activity-event-copy {
+        min-width: 0;
+    }
+
+    .activity-bell-button {
+        margin-right: 4px;
+    }
+
+    .activity-account {
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .activity-account > span {
+        max-width: 85px;
+    }
+
+    .activity-account > .btn {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.4rem;
+    }
+
+    .activity-account .activity-bell-count {
+        overflow: visible;
+    }
+}

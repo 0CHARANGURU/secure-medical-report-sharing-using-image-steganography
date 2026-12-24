@@ -1,3 +1,5 @@
+import { recordRequestActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS } from "../constants/auditActions.js";
 import mongoose from "mongoose";
 
 import User from "../models/User.js";
@@ -349,6 +351,7 @@ export const approveConsent = async (
     );
   }
 
+  await recordRequestActivity(AUDIT_ACTIONS.CONSENT_APPROVED, approvedRequest, patient._id, "patient", [approvedRequest.requesterDoctorId, approvedRequest.recipientDoctorId]);
   return approvedRequest;
 };
 
@@ -416,6 +419,6 @@ export const denyConsent = async (
     );
   }
 
+  await recordRequestActivity(AUDIT_ACTIONS.CONSENT_DENIED, deniedRequest, patient._id, "patient", [deniedRequest.requesterDoctorId, deniedRequest.recipientDoctorId]);
   return deniedRequest;
 };
-

@@ -6,7 +6,9 @@ import {
     FaUsers,
     FaUserPlus,
     FaShieldAlt,
-    FaUserCircle
+    FaUserCircle,
+    FaBell,
+    FaHistory
 } from "react-icons/fa";
 
 const menuItems = [
@@ -45,7 +47,18 @@ const menuItems = [
         title: "My Profile",
         path: "/profile",
         icon: FaUserCircle
-    }
+    },
+    {
+    title: "Notifications",
+    path: "/admin/notifications",
+    icon: FaBell
+},
+
+{
+    title: "Audit Logs",
+    path: "/admin/audit-logs",
+    icon: FaHistory
+},
 
 ];
 

@@ -1,143 +1,80 @@
-import {
-  Outlet,
-  Link,
-  useNavigate,
-} from "react-router-dom";
+import { useSelector } from "react-redux";
 
-import {
-  useDispatch,
-  useSelector,
-} from "react-redux";
+import { Navigate } from "react-router-dom";
 
-import {
-  Navbar,
-  Button,
-} from "react-bootstrap";
-
-import {
-  FaShieldAlt,
-  FaArrowLeft,
-  FaUserCircle,
-  FaSignOutAlt,
-} from "react-icons/fa";
-
-import { toast } from "react-toastify";
+// Existing role-based layouts
 
 import AdminLayout from "./AdminLayout.jsx";
 
-import {
-  logoutUser,
-} from "../redux/slices/authSlice.js";
+import DoctorLayout from "./DoctorLayout.jsx";
 
-import getDashboardRoute
-  from "../utils/getDashboardRoute.js";
+import PatientLayout from "./PatientLayout.jsx";
+
+// Existing logout hook
+
+import usePortalLogout from "../hooks/usePortalLogout.js";
+
+// Profile styles
 
 import "../styles/profile.css";
 
 function AccountLayout() {
-  const dispatch = useDispatch();
 
-  const navigate = useNavigate();
+    const user = useSelector(
+        (state) => state.auth.user
+    );
 
-  const { user, loading } = useSelector(
-    (state) => state.auth,
-  );
+    const handleLogout = usePortalLogout();
 
-  const role = user?.role?.toLowerCase();
+    const role = user?.role?.toLowerCase();
 
-  const handleLogout = async () => {
-    try {
-      await dispatch(logoutUser()).unwrap();
+    // =====================================
+    // ADMIN ACCOUNT LAYOUT
+    // =====================================
 
-      toast.success("Logout successful");
+    if (role === "admin") {
 
-      navigate("/login", {
-        replace: true,
-      });
-    } catch (error) {
-      toast.error(
-        typeof error === "string"
-          ? error
-          : "Logout failed",
-      );
+        return <AdminLayout />;
+
     }
-  };
 
-  // Administrator profile pages use
-  // the existing AdminLayout
+    // =====================================
+    // DOCTOR ACCOUNT LAYOUT
+    // =====================================
 
-  if (role === "admin") {
-    return <AdminLayout />;
-  }
+    if (role === "doctor") {
 
-  // Doctor and patient account layout
+        return (
+            <DoctorLayout
+                onLogout={handleLogout}
+            />
+        );
 
-  return (
-    <div className="account-layout min-vh-100">
+    }
 
-      <Navbar
-        className="admin-navbar px-3"
-        variant="dark"
-      >
-        <Navbar.Brand
-          className="d-flex align-items-center gap-2"
-        >
-          <FaShieldAlt />
+    // =====================================
+    // PATIENT ACCOUNT LAYOUT
+    // =====================================
 
-          <span className="d-none d-sm-inline">
-            Secure Medical Portal
-          </span>
-        </Navbar.Brand>
+    if (role === "patient") {
 
-        <div className="ms-auto d-flex align-items-center gap-3">
+        return (
+            <PatientLayout
+                onLogout={handleLogout}
+            />
+        );
 
-          <div className="text-white d-none d-md-flex align-items-center gap-2">
+    }
 
-            <FaUserCircle size={25} />
+    // Invalid or unavailable account
 
-            <div>
-              <div className="small">
-                {user?.name}
-              </div>
+    return (
+        <Navigate
+            to="/login"
+            replace
+        />
+    );
 
-              <div className="small opacity-75">
-                {user?.userId}
-              </div>
-            </div>
-
-          </div>
-
-          <Button
-            variant="outline-light"
-            size="sm"
-            onClick={handleLogout}
-            disabled={loading}
-          >
-            <FaSignOutAlt className="me-2" />
-
-            Logout
-          </Button>
-
-        </div>
-      </Navbar>
-
-      <div className="container pt-4">
-
-        <Link
-          to={getDashboardRoute(role)}
-          className="btn btn-outline-secondary"
-        >
-          <FaArrowLeft className="me-2" />
-
-          Back to Dashboard
-        </Link>
-
-      </div>
-
-      <Outlet />
-
-    </div>
-  );
 }
 
 export default AccountLayout;

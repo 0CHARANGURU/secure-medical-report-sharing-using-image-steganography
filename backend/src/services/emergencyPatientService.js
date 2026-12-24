@@ -1,3 +1,5 @@
+import { recordRequestActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS } from "../constants/auditActions.js";
 import ReportRequest from "../models/ReportRequest.js";
 
 import ApiError from "../utils/ApiError.js";
@@ -474,6 +476,12 @@ export const cancelEmergencyAccess = async ({
       "Emergency request status has changed"
     );
   }
+
+  await recordRequestActivity(
+    updatedRequest.status === STATUS.REVOKED ? AUDIT_ACTIONS.ACCESS_REVOKED : AUDIT_ACTIONS.REPORT_REQUEST_CANCELLED,
+    updatedRequest, patient._id, "patient",
+    [updatedRequest.requesterDoctorId, updatedRequest.recipientDoctorId]
+  );
 
   return getEmergencyDetails({
     actor: patient,

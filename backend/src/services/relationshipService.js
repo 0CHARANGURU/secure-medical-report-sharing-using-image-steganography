@@ -1,3 +1,5 @@
+import { recordRelationshipActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS } from "../constants/auditActions.js";
 import User from "../models/User.js";
 import DoctorPatient from "../models/DoctorPatient.js";
 
@@ -85,6 +87,7 @@ export const sendRelationshipRequest = async (doctorId, requestData) => {
         requestedAt: new Date(),
       });
 
+      await recordRelationshipActivity(AUDIT_ACTIONS.RELATIONSHIP_REQUESTED, relationship, doctorId, "doctor");
       return populateRelationship(relationship);
     } catch (error) {
       if (error.code === 11000) {
@@ -141,6 +144,7 @@ export const sendRelationshipRequest = async (doctorId, requestData) => {
     throw new ApiError(409, "Relationship status changed. Please try again.");
   }
 
+  await recordRelationshipActivity(AUDIT_ACTIONS.RELATIONSHIP_REQUESTED, updatedRelationship, doctorId, "doctor");
   return populateRelationship(updatedRelationship);
 };
 
@@ -279,6 +283,7 @@ export const approveRelationship = async (
     throw new ApiError(409, "Request is no longer pending or has changed");
   }
 
+  await recordRelationshipActivity(AUDIT_ACTIONS.RELATIONSHIP_APPROVED, relationship, patientId, "patient");
   return populateRelationship(relationship);
 };
 
@@ -321,6 +326,7 @@ export const rejectRelationship = async (
     throw new ApiError(404, "Matching pending request not found");
   }
 
+  await recordRelationshipActivity(AUDIT_ACTIONS.RELATIONSHIP_REJECTED, relationship, patientId, "patient");
   return populateRelationship(relationship);
 };
 
@@ -363,6 +369,7 @@ export const revokeRelationship = async (
     throw new ApiError(404, "Matching approved relationship not found");
   }
 
+  await recordRelationshipActivity(AUDIT_ACTIONS.RELATIONSHIP_REVOKED, relationship, patientId, "patient");
   return populateRelationship(relationship);
 };
 

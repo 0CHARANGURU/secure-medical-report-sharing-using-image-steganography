@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -32,6 +33,9 @@ import consentRoutes from "./routes/consentRoutes.js";
 import emergencyRoutes from "./routes/emergencyRoutes.js";
 
 import accessRevocationRoutes   from "./routes/accessRevocationRoutes.js";
+
+import notificationRoutes from "./routes/notificationRoutes.js";
+import auditRoutes from "./routes/auditRoutes.js";
 
 const app = express();
 
@@ -214,8 +218,9 @@ app.use("/api/consents", consentRoutes);
 app.use("/api/emergencies", emergencyRoutes);
 // Phase 11 - Patient Access Revocation
 app.use("/api/access-grants",accessRevocationRoutes);
-// app.use("/api/notifications", notificationRoutes);
-// app.use("/api/audit", auditRoutes);
+// Phase 12 - Notifications and audit history
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/audit", auditRoutes);
 
 // ================================
 // 10. INVALID ROUTE HANDLER

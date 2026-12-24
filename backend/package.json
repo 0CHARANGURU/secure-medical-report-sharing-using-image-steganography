@@ -16,6 +16,9 @@
     "test:emergency": "node --test src/tests/emergencyPolicy.test.js",
     "test:emergency:smoke": "node src/tests/emergencySmokeTest.js",
     "test:revocation": "node --env-file=.env.ph11 src/tests/accessRevocationSmokeTest.js",
+    "test:activity": "node --env-file=.env.ph11 src/tests/auditNotificationSmokeTest.js",
+    "test:activity:api": "node --env-file=.env.ph11 src/tests/activityApiSmokeTest.js",
+"test:activity:http": "node --env-file=.env.ph11 src/tests/activityHttpSmokeTest.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

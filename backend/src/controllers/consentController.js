@@ -1,3 +1,5 @@
+import { auditFileResponse } from "../services/activityEventService.js";
+import { AUDIT_ACTIONS } from "../constants/auditActions.js";
 import ApiError from "../utils/ApiError.js";
 import {
   approveConsent,
@@ -145,6 +147,8 @@ const deliverReport = async (req, res, next, preview) => {
     });
 
     // Do not serialize plaintext or return storage fields.
+    auditFileResponse(res, req.user, result.activityContext,
+      preview ? AUDIT_ACTIONS.REPORT_PREVIEW : AUDIT_ACTIONS.REPORT_DOWNLOAD);
     res.status(200).end(result.buffer);
   } catch (error) { next(error); }
 };
@@ -192,6 +196,7 @@ export const previewSharedStegoImage = async (
         String(result.integrityVerified),
     });
 
+    auditFileResponse(res, req.user, result.activityContext, AUDIT_ACTIONS.STEGO_PREVIEW, true);
     return res.status(200).end(result.buffer);
 
   } catch (error) {

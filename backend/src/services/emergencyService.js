@@ -1,3 +1,5 @@
+import { recordRequestActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS } from "../constants/auditActions.js";
 import ReportRequest from "../models/ReportRequest.js";
 
 import ApiError from "../utils/ApiError.js";
@@ -310,30 +312,30 @@ export const expireEmergencyRequests = async (
     throw new Error("Invalid expiry date");
   }
 
-  const result = await ReportRequest.updateMany(
-    {
-      isEmergency: true,
+  let expiredCount = 0;
 
-      status: STATUS.EMERGENCY_GRANTED,
-
-      isActive: true,
-
-      accessExpiresAt: {
-        $type: "date",
-        $lte: now,
+  // Update one matching grant at a time so every emitted event belongs to
+  // a state transition actually won by this job (including concurrent jobs).
+  while (true) {
+    const expired = await ReportRequest.findOneAndUpdate(
+      {
+        isEmergency: true,
+        status: STATUS.EMERGENCY_GRANTED,
+        isActive: true,
+        accessExpiresAt: { $type: "date", $lte: now },
       },
-    },
+      { $set: { status: STATUS.EXPIRED, isActive: false, expiredAt: now } },
+      { returnDocument: "after", sort: { accessExpiresAt: 1, _id: 1 } }
+    ).select("_id patientId requesterDoctorId recipientDoctorId reportId");
 
-    {
-      $set: {
-        status: STATUS.EXPIRED,
+    if (!expired) break;
+    expiredCount += 1;
 
-        isActive: false,
+    await recordRequestActivity(
+      AUDIT_ACTIONS.EMERGENCY_EXPIRED, expired, null, "system",
+      [expired.patientId, expired.requesterDoctorId, expired.recipientDoctorId]
+    );
+  }
 
-        expiredAt: now,
-      },
-    }
-  );
-
-  return result.modifiedCount;
+  return expiredCount;
 };

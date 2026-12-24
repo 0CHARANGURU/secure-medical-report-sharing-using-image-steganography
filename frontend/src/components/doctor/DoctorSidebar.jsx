@@ -17,6 +17,8 @@ import {
   FaFileUpload,
   FaInbox,
   FaPaperPlane,
+  FaBell as GeneralBell,
+  FaHistory as ActivityHistoryIcon,
 } from "react-icons/fa";
 
 const menuItems = [
@@ -50,11 +52,7 @@ const menuItems = [
     path: "/profile",
     icon: UserRound,
   },
-  {
-    label: "Change Password",
-    path: "/profile/change-password",
-    icon: LockKeyhole,
-  },
+  
   {
   label: "My Reports",
   path: "/doctor/reports",
@@ -91,6 +89,17 @@ const menuItems = [
   label: "Shared Reports",
   path: "/doctor/shared-reports",
   icon: FileCheck2,
+},
+{
+    label: "Notifications",
+    path: "/doctor/notifications",
+    icon: GeneralBell
+},
+
+{
+    label: "My Activity",
+    path: "/doctor/activity",
+    icon: ActivityHistoryIcon
 },
 ];
 

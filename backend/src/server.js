@@ -1,3 +1,4 @@
+
 import app from "./app.js";
 import connectDB from "./config/db.js";
 import { env } from "./config/env.js";
@@ -6,6 +7,9 @@ import { env } from "./config/env.js";
 import DoctorPatient from "./models/DoctorPatient.js";
 import MedicalReport from "./models/MedicalReport.js";
 import ReportRequest from "./models/ReportRequest.js";
+
+import AuditLog from "./models/AuditLog.js";
+import Notification from "./models/Notification.js";
 
 // Phase 10
 import {
@@ -36,6 +40,11 @@ const startServer = async () => {
     await ReportRequest.createIndexes();
 
     console.log("ReportRequest indexes initialized");
+
+    await AuditLog.createIndexes();
+    console.log("AuditLog indexes initialized");
+    await Notification.createIndexes();
+    console.log("Notification indexes initialized");
 
     // Phase 10 - Start emergency expiry job
     startEmergencyExpiryJob();

@@ -1,3 +1,6 @@
+import { recordCommittedActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS, AUDIT_OUTCOMES } from "../constants/auditActions.js";
+
 import User from "../models/User.js";
 import ApiError from "../utils/ApiError.js";
 
@@ -20,6 +23,14 @@ export const loginUser = async (
     }).select("+passwordHash");
 
     if (!user) {
+        await recordCommittedActivity({
+            audit: {
+                actorRole: "anonymous",
+                action: AUDIT_ACTIONS.LOGIN,
+                outcome: AUDIT_OUTCOMES.DENIED,
+                reasonCode: "INVALID_CREDENTIALS",
+            },
+        });
         throw new ApiError(401, "Invalid credentials");
     }
 
@@ -29,10 +40,24 @@ export const loginUser = async (
     );
 
     if (!isPasswordValid) {
+        await recordCommittedActivity({
+            audit: {
+                actorRole: "anonymous",
+                action: AUDIT_ACTIONS.LOGIN,
+                outcome: AUDIT_OUTCOMES.DENIED,
+                reasonCode: "INVALID_CREDENTIALS",
+            },
+        });
         throw new ApiError(401, "Invalid credentials");
     }
 
     if (!user.isActive) {
+        await recordCommittedActivity({
+            audit: {
+                actorRole: "anonymous", action: AUDIT_ACTIONS.LOGIN,
+                outcome: AUDIT_OUTCOMES.DENIED, reasonCode: "FORBIDDEN",
+            },
+        });
         throw new ApiError(403, "Account is deactivated");
     }
 
@@ -120,6 +145,14 @@ export const changeInitialPassword = async (
             "Account changed. Please log in again."
         );
     }
+
+    await recordCommittedActivity({
+        audit: {
+            actorId: updatedUser._id, actorRole: updatedUser.role,
+            action: AUDIT_ACTIONS.PASSWORD_CHANGED,
+            outcome: AUDIT_OUTCOMES.SUCCESS,
+        },
+    });
 
     return updatedUser;
 };

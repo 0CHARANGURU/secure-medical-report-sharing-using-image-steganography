@@ -1,3 +1,5 @@
+import { recordRequestActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS } from "../constants/auditActions.js";
 import mongoose from "mongoose";
 import User from "../models/User.js";
 import ReportRequest from "../models/ReportRequest.js";
@@ -190,7 +192,14 @@ export const revokeNormalReportAccess = async (
     ),
   );
 
-  if (updated) return describeGrant(updated, now);
+  if (updated) {
+    // Existing controller continues sending its Phase 11 revocation email.
+    await recordRequestActivity(
+      AUDIT_ACTIONS.ACCESS_REVOKED, updated, patientId, "patient",
+      [updated.requesterDoctorId, updated.recipientDoctorId], false
+    );
+    return describeGrant(updated, now);
+  }
 
   const existing = await ReportRequest.findOne({ _id: requestId, patientId })
     .select("status isActive")

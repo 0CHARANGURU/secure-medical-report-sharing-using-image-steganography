@@ -1,3 +1,6 @@
+import { recordCommittedActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS, AUDIT_OUTCOMES } from "../constants/auditActions.js";
+import { NOTIFICATION_TYPES } from "../constants/notificationTypes.js";
 import User from "../models/User.js";
 import Doctor from "../models/Doctor.js";
 import Patient from "../models/Patient.js";
@@ -119,6 +122,16 @@ const createAccount = async (data, role, adminId) => {
 
     throw error;
   }
+
+  await recordCommittedActivity({
+    audit: {
+      actorId: adminId, actorRole: ROLES.ADMIN,
+      action: AUDIT_ACTIONS.ACCOUNT_CREATED, outcome: AUDIT_OUTCOMES.SUCCESS,
+      targetUserId: user._id,
+      patientId: user.role === ROLES.PATIENT ? user._id : null,
+    },
+    notifications: [{ recipientId: user._id, type: NOTIFICATION_TYPES.ACCOUNT_CREATED }],
+  });
 
   // Send credentials after database creation
 

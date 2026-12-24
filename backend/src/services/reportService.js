@@ -1,3 +1,6 @@
+import { recordCommittedActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS, AUDIT_OUTCOMES } from "../constants/auditActions.js";
+import { NOTIFICATION_TYPES } from "../constants/notificationTypes.js";
 import mongoose from "mongoose";
 
 import MedicalReport, {
@@ -280,6 +283,16 @@ export const createMedicalReport = async ({
 
     await reportDocument.save();
 
+    await recordCommittedActivity({
+      audit: {
+        actorId: reportDocument.doctorId, actorRole: "doctor",
+        action: AUDIT_ACTIONS.REPORT_UPLOADED, outcome: AUDIT_OUTCOMES.SUCCESS,
+        patientId: reportDocument.patientId, reportId: reportDocument._id,
+      },
+      notifications: [{
+        recipientId: reportDocument.patientId, type: NOTIFICATION_TYPES.REPORT_UPLOADED, email: true,
+      }],
+    });
     return serializeMedicalReport(reportDocument);
   } catch (error) {
     // 15. Resolve failed or uncertain uploads
@@ -308,6 +321,17 @@ export const createMedicalReport = async ({
       const committedReport = await MedicalReport.findById(reportId);
 
       if (committedReport) {
+        await recordCommittedActivity({
+          audit: {
+            actorId: committedReport.doctorId, actorRole: "doctor",
+            action: AUDIT_ACTIONS.REPORT_UPLOADED, outcome: AUDIT_OUTCOMES.SUCCESS,
+            patientId: committedReport.patientId, reportId: committedReport._id,
+          },
+          notifications: [{
+            recipientId: committedReport.patientId,
+            type: NOTIFICATION_TYPES.REPORT_UPLOADED, email: true,
+          }],
+        });
         return serializeMedicalReport(committedReport);
       }
 
@@ -589,6 +613,10 @@ export const retrieveMedicalReport = async ({
 
   return {
     buffer: extracted.buffer,
+    activityContext: {
+      patientId: report.patientId, reportId: report._id,
+      requestId: isSharedAccess ? sharedRequestId : null,
+    },
 
     fileName: report.originalFileName,
 
@@ -820,6 +848,7 @@ export const retrieveStegoImage = async ({
 
   return {
     buffer,
+    activityContext: { patientId: report.patientId, reportId: report._id },
 
     fileName: `stego-${report._id}.png`,
 

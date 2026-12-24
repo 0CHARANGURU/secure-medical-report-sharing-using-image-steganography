@@ -1,9 +1,10 @@
+
 import transporter from "../config/mail.js";
 import { env } from "../config/env.js";
 import { accountCreatedTemplate } from "../templates/emails/accountCreated.js";
-import { passwordResetTemplate } from "../templates/emails/PasswordReset.js";
+import { passwordResetTemplate } from "../templates/emails/passwordReset.js";
 
-import { passwordChangedTemplate } from "../templates/emails/PasswordChanged.js";
+import { passwordChangedTemplate } from "../templates/emails/passwordChanged.js";
 import { emailVerificationTemplate } from "../templates/emails/emailVerification.js";
 
 import { emailChangedTemplate } from "../templates/emails/emailChanged.js";

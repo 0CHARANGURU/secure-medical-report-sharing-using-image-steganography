@@ -1,3 +1,4 @@
+
 import ApiError from "../utils/ApiError.js";
 import { verifyFileHash } from "../utils/hashFile.js";
 import { downloadStegoImage } from "./cloudinaryService.js";
@@ -80,6 +81,7 @@ export const retrieveSharedStegoImage = async ({
 
   return {
     buffer,
+    activityContext: { patientId: report.patientId, reportId: report._id, requestId },
     fileName: "stego-" + String(report._id) + ".png",
     mimeType: "image/png",
     fileSize: buffer.length,

@@ -1,5 +1,8 @@
 import { NavLink } from "react-router-dom";
-import { FaFileMedical,FaShieldAlt } from "react-icons/fa";
+import { FaFileMedical,FaShieldAlt,
+  FaBell as GeneralBell,
+  FaHistory as ActivityHistoryIcon,
+ } from "react-icons/fa";
 
 import {
   LayoutDashboard,
@@ -37,11 +40,7 @@ const menuItems = [
     path: "/profile",
     icon: UserRound,
   },
-  {
-    label: "Change Password",
-    path: "/profile/change-password",
-    icon: LockKeyhole,
-  },
+  
   {
     label: "My Medical Reports",
     path: "/patient/reports",
@@ -78,6 +77,17 @@ const menuItems = [
     path: "/patient/emergencies/notifications",
     icon: Bell,
   },
+  {
+    label: "Notifications",
+    path: "/patient/notifications",
+    icon: GeneralBell
+},
+
+{
+    label: "Medical Report Activity",
+    path: "/patient/activity",
+    icon: ActivityHistoryIcon
+},
 
 ];
 

@@ -1,3 +1,5 @@
+import { recordRequestActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS } from "../constants/auditActions.js";
 import User from "../models/User.js";
 
 import DoctorPatient from "../models/DoctorPatient.js";
@@ -224,6 +226,7 @@ export const createReportRequest = async (requesterDoctorId, data) => {
       accessExpiresAt: null,
     });
 
+    await recordRequestActivity(AUDIT_ACTIONS.REPORT_REQUESTED, request, requesterDoctorId, "doctor", [request.recipientDoctorId]);
     return populateRequest(ReportRequest.findById(request._id));
   } catch (error) {
     if (error.code === 11000) {
@@ -505,6 +508,13 @@ export const acceptReportRequest = async (
     );
   }
 
+  await recordRequestActivity(AUDIT_ACTIONS.REPORT_REQUEST_ACCEPTED, updatedRequest, doctorId, "doctor", [updatedRequest.requesterDoctorId], false);
+  if (updatedRequest.status === STATUS.EMERGENCY_GRANTED) {
+    await recordRequestActivity(AUDIT_ACTIONS.EMERGENCY_GRANTED, updatedRequest, doctorId, "doctor", [updatedRequest.patientId, updatedRequest.requesterDoctorId]);
+  } else if (updatedRequest.status === STATUS.AWAITING_CONSENT) {
+    await recordRequestActivity(AUDIT_ACTIONS.CONSENT_REQUESTED, updatedRequest, doctorId, "doctor", [updatedRequest.patientId]);
+  }
+
   // 8. Return updated request
   // Normal requests await consent; emergency grants are temporary.
 
@@ -570,6 +580,7 @@ export const rejectReportRequest = async (
     throw new ApiError(409, "Request status has changed");
   }
 
+  await recordRequestActivity(AUDIT_ACTIONS.REPORT_REQUEST_REJECTED, updatedRequest, doctorId, "doctor", [updatedRequest.requesterDoctorId]);
   return populateRequest(ReportRequest.findById(updatedRequest._id));
 };
 
@@ -628,6 +639,7 @@ export const cancelReportRequest = async (doctorId, requestId) => {
     throw new ApiError(409, "Request status has changed");
   }
 
+  await recordRequestActivity(AUDIT_ACTIONS.REPORT_REQUEST_CANCELLED, updatedRequest, doctorId, "doctor", [updatedRequest.recipientDoctorId, ...(request.status === STATUS.AWAITING_CONSENT ? [updatedRequest.patientId] : [])]);
   return populateRequest(ReportRequest.findById(updatedRequest._id));
 };
 

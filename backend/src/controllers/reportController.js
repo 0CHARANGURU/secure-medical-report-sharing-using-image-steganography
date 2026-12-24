@@ -1,3 +1,5 @@
+import { auditFileResponse } from "../services/activityEventService.js";
+import { AUDIT_ACTIONS } from "../constants/auditActions.js";
 import { create as contentDisposition } from "content-disposition";
 
 import asyncHandler from "../utils/asyncHandler.js";
@@ -246,6 +248,7 @@ export const viewReport = asyncHandler(async (req, res) => {
     reportId: req.params.id,
   });
 
+  auditFileResponse(res, req.user, report.activityContext, AUDIT_ACTIONS.REPORT_PREVIEW, false);
   return sendReportFile(
     res,
 
@@ -267,6 +270,7 @@ export const downloadReport = asyncHandler(async (req, res) => {
     reportId: req.params.id,
   });
 
+  auditFileResponse(res, req.user, report.activityContext, AUDIT_ACTIONS.REPORT_DOWNLOAD, false);
   return sendReportFile(
     res,
 
@@ -364,6 +368,7 @@ export const viewStegoImage = asyncHandler(
       reportId: req.params.id,
     });
 
+    auditFileResponse(res, req.user, image.activityContext, AUDIT_ACTIONS.STEGO_PREVIEW, true);
     return sendStegoImage(
       res,
       image,
@@ -385,6 +390,7 @@ export const downloadStegoImageFile =
       reportId: req.params.id,
     });
 
+    auditFileResponse(res, req.user, image.activityContext, AUDIT_ACTIONS.STEGO_DOWNLOAD, true);
     return sendStegoImage(
       res,
       image,

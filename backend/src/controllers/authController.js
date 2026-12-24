@@ -1,3 +1,6 @@
+import { recordCommittedActivity } from "../services/activityEventService.js";
+import { AUDIT_ACTIONS, AUDIT_OUTCOMES } from "../constants/auditActions.js";
+
 import User from "../models/User.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { generateToken } from "../utils/generateToken.js";
@@ -44,6 +47,12 @@ export const login = asyncHandler(async (req, res) => {
 
   const user = await loginUser(identifier, password);
 
+  await recordCommittedActivity({
+    audit: {
+      actorId: user._id, actorRole: user.role,
+      action: AUDIT_ACTIONS.LOGIN, outcome: AUDIT_OUTCOMES.SUCCESS,
+    },
+  });
   sendAuthResponse(res, user, "Login successful");
 });
 
@@ -52,6 +61,12 @@ export const logout = asyncHandler(async (req, res) => {
     $inc: { tokenVersion: 1 },
   });
 
+  await recordCommittedActivity({
+    audit: {
+      actorId: req.user._id, actorRole: req.user.role,
+      action: AUDIT_ACTIONS.LOGOUT, outcome: AUDIT_OUTCOMES.SUCCESS,
+    },
+  });
   res.clearCookie("accessToken", cookieOptions());
 
   res.status(200).json({

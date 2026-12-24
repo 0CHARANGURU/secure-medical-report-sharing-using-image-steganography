@@ -1,3 +1,6 @@
+import { recordCommittedActivity } from "./activityEventService.js";
+import { AUDIT_ACTIONS, AUDIT_OUTCOMES } from "../constants/auditActions.js";
+
 import bcrypt from "bcryptjs";
 import User from "../models/User.js";
 
@@ -198,6 +201,13 @@ export const resetUserPassword = async ({ token, newPassword }) => {
     );
   }
 
+  await recordCommittedActivity({
+    audit: {
+      actorId: updatedUser._id, actorRole: updatedUser.role,
+      action: AUDIT_ACTIONS.PASSWORD_CHANGED, outcome: AUDIT_OUTCOMES.SUCCESS,
+    },
+  });
+
   try {
     await sendPasswordChangedEmail({
       email: updatedUser.email,
@@ -301,6 +311,13 @@ export const changeUserPassword = async ({
 
     tokenVersion: {
       $lt: updatedUser.tokenVersion,
+    },
+  });
+
+  await recordCommittedActivity({
+    audit: {
+      actorId: updatedUser._id, actorRole: updatedUser.role,
+      action: AUDIT_ACTIONS.PASSWORD_CHANGED, outcome: AUDIT_OUTCOMES.SUCCESS,
     },
   });
 

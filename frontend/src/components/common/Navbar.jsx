@@ -30,6 +30,8 @@ import {
   logoutUser,
 } from "../../redux/slices/authSlice.js";
 
+import NotificationBell from "../activity/NotificationBell.jsx";
+
 function Navbar({ onToggleSidebar }) {
   const dispatch = useDispatch();
 
@@ -94,9 +96,11 @@ function Navbar({ onToggleSidebar }) {
 
       {/* User Account */}
 
-      <div className="ms-auto d-flex align-items-center">
+      <div className="ms-auto d-flex align-items-center gap-2">
 
-        <Dropdown align="end">
+        <NotificationBell variant="outline-light" />
+
+      <Dropdown align="end">
 
           <Dropdown.Toggle
             variant="outline-light"
